@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.9">
+<meta name="build" content="2026-12-06.10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -91,6 +91,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 .pcard .av{width:54px;height:54px;border-radius:14px;flex:0 0 auto;overflow:hidden;background:#E6FBEF;display:grid;place-items:center;font-size:22px;font-weight:800;color:#003B19;border:2px solid #00DA6E}
 .pcard .av img{width:100%;height:100%;object-fit:cover;display:block}
 .pcard h2{margin:2px 0 0;font-size:15px;font-weight:800}
+.pcard .who{display:block;font-size:10.5px;color:#6A716A;font-weight:600;margin-top:3px}
 .pcard .role{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;border-radius:99px;padding:3px 9px;background:#E6FBEF;color:#00662F}
 .pcard .role.own{background:#003B19;color:#fff}
 .pcard .role.free{background:#EFEFEF;color:#5A615A}
@@ -211,12 +212,12 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.9</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.10</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
   <div class="av" id="pav"></div>
-  <div class="col"><h2 id="pname"></h2><span class="role" id="prole"></span><p id="pwork"></p></div>
+  <div class="col"><h2 id="pname"></h2><span class="who" id="pwho"></span><span class="role" id="prole"></span><p id="pwork"></p></div>
 </div>
 
 <div class="entry" id="entry">
@@ -357,7 +358,7 @@ var deskLayer=document.getElementById('desks'), agentLayer=document.getElementBy
     svg=document.getElementById('office'), stage=svg.parentNode,
     clockEl=document.getElementById('clock'),
     card=document.getElementById('pcard'), cAv=document.getElementById('pav'),
-    cName=document.getElementById('pname'), cRole=document.getElementById('prole'), cWork=document.getElementById('pwork');
+    cName=document.getElementById('pname'), cWho=document.getElementById('pwho'), cRole=document.getElementById('prole'), cWork=document.getElementById('pwork');
 var data=null, desks=[], agents=[], bubbles=[], sel=-1;
 
 function ar(n,one,two,few,many){if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return few;return many;}
@@ -502,15 +503,27 @@ function load(){
 }
 
 /* ---------- person cards ---------- */
+var PEOPLE={
+ 'trend-report':{n:'كريم',r:'باحث',i:'ك'},
+ 'seven-repos':{n:'يوسف',r:'سكريبتات',i:'ي'},
+ 'carousel':{n:'سلمى',r:'ديزاين',i:'س'},
+ 'cloned-voice':{n:'نغم',r:'صوت',i:'ن'},
+ 'website':{n:'عمار',r:'برمجة',i:'ع'},
+ 'ergo-short':{n:'عمر',r:'مونتاج',i:'ع'}
+};
 var ZN={games:'بلايستيشن في الاستراحة',green:'قاعد في الحديقة',cafe:'قاعد في الكافيه',phone:'واقف على التليفون',meeting:'في قاعة الاجتماعات'};
 function avatarFor(i,j){
-  return '<span style="width:100%;height:100%;display:grid;place-items:center;background:'+SHIRT[i%SHIRT.length]+';color:#fff;font-weight:800;font-size:20px">'+(j.short||'؟').slice(0,2)+'</span>';
+  var p=PEOPLE[j.id], ch=p?p.i:(j.short||'؟').slice(0,2);
+  return '<span style="width:100%;height:100%;display:grid;place-items:center;background:'+SHIRT[i%SHIRT.length]+';color:#fff;font-weight:800;font-size:20px">'+ch+'</span>';
 }
 function openJobCard(i,silent){
   var j=(data.jobs||[])[i]; if(!j)return;
   sel=i;
+  var P=PEOPLE[j.id];
   cAv.innerHTML=avatarFor(i,j);
-  cName.textContent=j.name||'';
+  cName.textContent=P?P.n:(j.name||'');
+  cWho.style.display='block';
+  cWho.textContent=P?(j.name+' · '+P.r):(j.short||'');
   var st=j.state||'running';
   cRole.className='role'+(st==='waiting'?'':'')+((st==='done'||st==='queued')?' free':'');
   cRole.textContent=STL[st]||'';
@@ -526,11 +539,13 @@ function openBossCard(who){
   var waiting=jobs.filter(function(j){return j.state==='waiting';}).length;
   var done=jobs.filter(function(j){return j.state==='done'||j.state==='queued';}).length;
   if(who==='owner'){
+    cWho.style.display='none';
     cAv.innerHTML=ini('م','#003B19');
     cName.textContent='مصطفى';
     cRole.className='role own'; cRole.textContent='المالك';
     cWork.textContent='صاحب الشركة. مكتبه جنب مكتب سند، وبيدير كل الشغل من هنا.';
   }else{
+    cWho.style.display='none';
     cAv.innerHTML=ini('س','#00662F');
     cName.textContent='سند';
     cRole.className='role'; cRole.textContent='المدير التنفيذي';
