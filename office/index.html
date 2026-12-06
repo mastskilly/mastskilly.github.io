@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.20">
+<meta name="build" content="2026-12-06.21">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -110,6 +110,18 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 .pcard .x{position:absolute;top:8px;left:10px;border:0;background:#F2F2F2;color:#444;width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1}
 .pcard .col{flex:1 1 auto;min-width:0}
 
+/* window view */
+.winBtn{position:absolute;z-index:6;top:10px;inset-inline-end:12px;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(255,255,255,.82);color:#0F2A1C;font-family:inherit;font-size:11px;font-weight:800;padding:7px 13px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.winView{position:fixed;inset:0;z-index:12;background:#0A1014;display:none;flex-direction:column}
+.winView.on{display:flex}
+.winView .ph{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0A1014}
+.winView .ph .bgx{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(28px) brightness(.4)}
+.winView .ph img.main{position:relative;width:100%;height:auto;display:block}
+.winView .glow{position:absolute;inset:0;background:radial-gradient(58% 46% at 17% 32%,rgba(255,214,140,.5) 0%,rgba(255,214,140,.16) 46%,rgba(255,214,140,0) 74%);pointer-events:none}
+.winView .cap{flex:0 0 auto;padding:12px 18px calc(16px + env(safe-area-inset-bottom));background:#0A1014;color:#fff;border-top:2px solid #00B359;display:flex;align-items:center;gap:12px}
+.winView .cap b{font-size:14px;font-weight:800}
+.winView .cap span{font-size:10.5px;color:#9FC4B2;display:block;margin-top:3px}
+.winView .cap button{margin-inline-start:auto;border:0;border-radius:99px;background:#00DA6E;color:#003B19;font-family:inherit;font-size:12px;font-weight:800;padding:10px 20px}
 /* daylight */
 .daylight{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.6s ease}
 .daylight.on{opacity:1}
@@ -247,6 +259,11 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 <ellipse cx="380" cy="1180" rx="175" ry="100" fill="url(#lamp)" opacity="0.4"/>
 </g>
 <g id="sunShafts" opacity="0" pointer-events="none"><defs><linearGradient id="shaftG" x1="0" y1="0" x2="0" y2="1"><stop id="sg1" offset="0" stop-color="#FFF8DC" stop-opacity=".72"/><stop id="sg2" offset=".55" stop-color="#FFF2C8" stop-opacity=".26"/><stop id="sg3" offset="1" stop-color="#FFF2C8" stop-opacity="0"/></linearGradient></defs><polygon points="120,34 210,34 340,760 190,760" fill="url(#shaftG)"/><polygon points="330,34 380,34 470,700 400,700" fill="url(#shaftG)" opacity=".8"/><polygon points="520,34 620,34 700,820 560,820" fill="url(#shaftG)" opacity=".9"/></g></svg><button class="liftBtn" id="liftBtn" aria-label="الأسانسير"><b>⇅</b> الأسانسير</button>
+<button class="winBtn" id="winBtn" aria-label="الشباك">الشباك</button>
+<div class="winView" id="winView">
+  <div class="ph"><img class="bgx" id="winBg" src="img/ext-day.webp" alt=""><img class="main" id="winImg" src="img/ext-day.webp" alt="الشارع من شباك الدور الثالث"><div class="glow"></div></div>
+  <div class="cap"><div><b>من الشباك · الدور الثالث</b><span>الشارع تحت والنهار شغال</span></div><button id="winX">قفل</button></div>
+</div>
 </main>
 
 <section class="legend">
@@ -255,7 +272,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build" dir="ltr">2026-12-06.20</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build" dir="ltr">2026-12-06.21</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
@@ -850,6 +867,8 @@ function applyTime(){
   var ex=document.getElementById('extImg');
   if(ex){var want=day?'img/ext-day.webp':'img/ext-night.webp'; if(ex.getAttribute('src')!==want)ex.setAttribute('src',want);
     var bgx=document.getElementById('extBg'); if(bgx&&bgx.getAttribute('src')!==want)bgx.setAttribute('src',want);}
+  var wi=document.getElementById('winImg');
+  if(wi){var w2=day?'img/ext-day.webp':'img/ext-night.webp'; if(wi.getAttribute('src')!==w2){wi.setAttribute('src',w2);var wb=document.getElementById('winBg'); if(wb)wb.setAttribute('src',w2);}}
   var ss=document.getElementById('sunShafts');
   if(ss){
     ss.setAttribute('opacity',day?(0.45+0.45*warm).toFixed(2):'0');
@@ -931,6 +950,8 @@ document.getElementById('liftBtn').addEventListener('click',function(){
   document.getElementById('liftFlr').textContent='3';
   document.getElementById('liftLbl').textContent='الدور الثالث';
 });
+document.getElementById('winBtn').addEventListener('click',function(){document.getElementById('winView').classList.add('on');});
+document.getElementById('winX').addEventListener('click',function(){document.getElementById('winView').classList.remove('on');});
 document.getElementById('exitBtn').addEventListener('click',function(){
   lift.classList.remove('on');
   doors.classList.remove('open');
