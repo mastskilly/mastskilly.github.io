@@ -36,6 +36,13 @@ a.link small{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px}
 .video span{display:block;padding:12px 14px;font-weight:600;font-size:14px;line-height:1.4}
 .video small{display:block;padding:0 14px 12px;color:var(--muted);font-size:12px;margin-top:-6px}
 .msg{text-align:center;color:var(--muted);padding:30px 10px}
+/* featured video card: grey surface, brand greens */
+.vcard{background:#F4F4F4;border:1px solid #dcdcdc;border-radius:18px;padding:14px 14px 16px;margin-bottom:18px}
+.vbadge{display:inline-block;background:#00B359;color:#fff;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin:0 0 12px 2px}
+.vplayer{display:block;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;max-height:70vh;object-fit:contain;background:#003B19;border-radius:14px}
+.vtitle{color:#003B19;font-size:16px;line-height:1.4;font-weight:700;margin:14px 2px 6px}
+.vmeta{color:#003B19;opacity:.72;font-size:13px;margin:0 2px}
+.vmeta a{color:#00B359;text-decoration:none;font-weight:600}
 footer{text-align:center;color:#587063;font-size:12px;margin-top:30px}
 </style>
 </head>
@@ -55,7 +62,15 @@ Every day, new AI skills</p>
   </div>
 
   <section id="links" class="panel active"></section>
-  <section id="videos" class="panel"><div class="msg">Loading latest videos...</div></section>
+  <section id="videos" class="panel">
+    <div class="vcard">
+      <span class="vbadge">Latest video</span>
+      <video class="vplayer" src="7-free-github-repos.mp4" controls playsinline preload="metadata"></video>
+      <h2 class="vtitle">7 Free GitHub Repos That Do What Agencies Charge For</h2>
+      <p class="vmeta">61 sec &middot; MASTSKILLY &middot; <a href="7-free-github-repos.mp4" target="_blank" rel="noopener">Open video</a></p>
+    </div>
+    <div id="ytlist" class="msg">Loading latest videos...</div>
+  </section>
 
   <footer>&copy; MASTSKILLY</footer>
 </div>
@@ -111,7 +126,7 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 let loaded = false;
 async function loadVideos() {
   if (loaded) return; loaded = true;
-  const el = document.getElementById('videos');
+  const el = document.getElementById('ytlist');
   const id = CONFIG.youtubeChannelId.replace(/^UC/, '');
   const feed = `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${id}`; // UULF = long-form only
   const urls = [
