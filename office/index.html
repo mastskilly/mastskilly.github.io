@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.8">
+<meta name="build" content="2026-12-06.9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -110,13 +110,15 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 .ebtn:active{transform:scale(.98)}
 .lift{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#101C26;color:#fff}
 .lift.on{display:flex}
-.doors{width:150px;height:190px;position:relative;border-radius:6px 6px 0 0;background:#1B2A36;box-shadow:inset 0 0 0 3px #2C404F,0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+.doors{width:150px;height:190px;position:relative;border-radius:6px 6px 0 0;background:radial-gradient(circle at 50% 62%,#FFEBC0 0%,#D8AE6A 42%,#8A6634 78%,#5A4222 100%);box-shadow:inset 0 0 0 3px #2C404F,0 18px 40px rgba(0,0,0,.5);overflow:hidden}
 .doors span{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#C9D3D8,#9AA8B1);transition:transform .9s cubic-bezier(.5,0,.2,1)}
 .doors span.l{left:0;border-right:1px solid #7F8D96}
 .doors span.r{right:0;border-left:1px solid #7F8D96}
 .doors.open span.l{transform:translateX(-100%)}
 .doors.open span.r{transform:translateX(100%)}
 .lift .lbl{font-size:11px;color:#9FC4B2;letter-spacing:.4px}
+.lift .lname{margin:0 0 2px;font-size:13px;font-weight:800;letter-spacing:1.2px;color:#00DA6E}
+.lift .flr{font-size:12px;font-weight:800;color:#003B19;background:#00DA6E;border-radius:6px;padding:2px 9px;letter-spacing:.6px}
 .fbtn{width:52px;height:52px;border-radius:50%;border:2px solid #00DA6E;background:#0B141B;color:#00DA6E;font-size:19px;font-weight:800;font-family:inherit;box-shadow:0 0 0 6px rgba(0,218,110,.08)}
 .fbtn:active{background:#00DA6E;color:#003B19}
 </style>
@@ -209,7 +211,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.8</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.9</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
@@ -273,7 +275,9 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
     <button class="ebtn" id="enterBtn">ادخل المبنى</button>
   </div>
   <div class="lift" id="lift">
+    <p class="lname">MASTSKILLY</p>
     <div class="doors" id="doors"><span class="l"></span><span class="r"></span></div>
+    <p class="flr" id="liftFlr">3</p>
     <p class="lbl" id="liftLbl">اختار الدور</p>
     <button class="fbtn" id="floorBtn">3</button>
   </div>
@@ -627,8 +631,8 @@ function paintBuilding(top,bot,day,hh){
   var sun=document.getElementById('bSun');
   if(sun){
     var f=day?((hh-6)/12):0;
-    sun.setAttribute('cx',(30+320*f).toFixed(1));
-    sun.setAttribute('cy',(150-Math.sin(Math.PI*f)*110).toFixed(1));
+    sun.setAttribute('cx',(40+300*f).toFixed(1));
+    sun.setAttribute('cy',(330-Math.sin(Math.PI*f)*320).toFixed(1));
     sun.setAttribute('opacity',day?'0.95':'0');
     sun.setAttribute('fill',hh<8||hh>16?'#FFD08A':'#FFF6D8');
   }
@@ -681,7 +685,7 @@ document.getElementById('floorBtn').addEventListener('click',function(){
 /* ---------- start ---------- */
 buildBuilding();
 fit();
-var SKIP_ENTRY=true;
+var SKIP_ENTRY=false;
 if(SKIP_ENTRY||enteredBefore())entry.classList.add('off');
 applyTime();
 setInterval(applyTime,20000);
