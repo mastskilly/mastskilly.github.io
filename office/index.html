@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.16">
+<meta name="build" content="2026-12-06.17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,6 +26,9 @@ h1{margin:0;font-size:13.5px;font-weight:800;white-space:nowrap}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 #clock{font-variant-numeric:tabular-nums;font-weight:700;color:#DFF7E7}
 .chips{display:flex;gap:5px;flex:0 0 auto}
+body.nojobs .desk .mk,body.nojobs .desk .badgeRing,body.nojobs .desk .bdgTx{display:none}
+body.nojobs .legend{display:none}
+body.nojobs .liftBtn{bottom:14px}
 .chip{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:3px 8px;font-size:9px;color:#E8F6ED}
 .chip i{width:6px;height:6px;border-radius:50%;background:var(--light);display:block}
 .chip.w i{background:#fff}.chip.d i{background:#7FBF9B}
@@ -74,6 +77,8 @@ h1{margin:0;font-size:13.5px;font-weight:800;white-space:nowrap}
 .bub[data-on="1"]{display:inline}
 .idc{transition:opacity .22s ease}
 .agent[data-act="desk"] .idc{opacity:0}
+body.nojobs .agent[data-act="desk"] .idc{opacity:1}
+body.nojobs .desk .nm-plate{opacity:0!important}
 .typ{transform-box:fill-box;transform-origin:center;animation:typ .34s steps(2,end) infinite}
 @keyframes typ{0%{transform:translateY(0)}100%{transform:translateY(-1px)}}
 .glow{animation:glow 3.6s ease-in-out infinite}
@@ -106,6 +111,26 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 .pcard .x{position:absolute;top:8px;left:10px;border:0;background:#F2F2F2;color:#444;width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1}
 .pcard .col{flex:1 1 auto;min-width:0}
 
+/* daylight */
+.daylight{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.6s ease}
+.daylight.on{opacity:1}
+.daylight .sky{position:absolute;inset-inline:0;top:0;height:44px;overflow:hidden;background:linear-gradient(180deg,#5CBBEE 0%,#9FD8F2 62%,#E4F3FB 100%);border-bottom:2px solid #FFF3CE;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.daylight .sun{position:absolute;top:1px;left:50%;width:36px;height:36px;margin-inline-start:-18px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0 40%,#FFF8DC 52%,#FFE9AE 64%,rgba(255,233,174,0) 70%);box-shadow:0 0 26px 12px rgba(255,232,166,.9),0 0 70px 30px rgba(255,238,190,.5);transition:left 1.6s linear}
+.daylight .haze{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,244,210,.5),rgba(255,244,210,0) 92%)}
+.daylight .sunwash{position:absolute;inset-inline:0;top:0;height:66%;background:radial-gradient(120% 78% at var(--sunx,50%) 0%,rgba(255,226,150,.5) 0%,rgba(255,232,170,.2) 36%,rgba(255,232,170,0) 72%)}
+.daylight .pools{position:absolute;inset-inline:0;top:46px;height:52%;background:radial-gradient(34% 26% at 30% 10%,rgba(255,242,196,.5) 0%,rgba(255,242,196,.14) 55%,rgba(255,242,196,0) 78%),radial-gradient(26% 22% at 62% 24%,rgba(255,240,190,.42) 0%,rgba(255,240,190,.12) 55%,rgba(255,240,190,0) 78%)}
+.shafts{position:absolute;inset-inline:0;top:40px;height:64%;overflow:hidden}
+.shafts b{position:absolute;top:-8%;height:130%;background:linear-gradient(180deg,rgba(255,253,236,.92) 0%,rgba(255,248,214,.55) 44%,rgba(255,248,214,0) 100%);filter:blur(4px);transform:skewX(-13deg);transform-origin:top center}
+.shafts b:nth-child(1){left:4%;width:26%;animation:shaftA 11s ease-in-out infinite alternate}
+.shafts b:nth-child(2){left:36%;width:18%;opacity:.8;animation:shaftB 13s ease-in-out infinite alternate}
+.shafts b:nth-child(3){left:64%;width:30%;opacity:.9;animation:shaftA 15s ease-in-out infinite alternate-reverse}
+@keyframes shaftA{from{transform:skewX(-13deg) translateX(-7px)}to{transform:skewX(-13deg) translateX(11px)}}
+@keyframes shaftB{from{transform:skewX(-13deg) translateX(9px);opacity:.5}to{transform:skewX(-13deg) translateX(-9px);opacity:.92}}
+.liftBtn{position:absolute;z-index:6;inset-inline-start:12px;bottom:64px;display:none;align-items:center;gap:6px;border:1px solid rgba(0,218,110,.55);border-radius:99px;background:rgba(0,59,25,.94);color:#EAF6EE;font-family:inherit;font-size:11px;font-weight:800;padding:8px 14px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.liftBtn.on{display:flex}
+.liftBtn b{color:#00DA6E;font-size:12px;font-weight:800}
+.xbtn{border:1px solid #3A5566;border-radius:99px;background:#16242E;color:#CFE3EE;font-family:inherit;font-size:12px;font-weight:700;padding:10px 22px}
+.xbtn:active{background:#1E3340}
 /* entrance */
 .entry{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--sTop,#0B1A2A) 0%,var(--sBot,#16283C) 100%);transition:opacity .5s ease,visibility .5s}
 .entry.off{opacity:0;visibility:hidden;pointer-events:none}
@@ -220,7 +245,9 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 <ellipse cx="560" cy="1000" rx="110" ry="88" fill="url(#lamp)" opacity="0.36"/>
 <ellipse cx="380" cy="1180" rx="175" ry="100" fill="url(#lamp)" opacity="0.4"/>
 </g>
-</svg></main>
+</svg><div class="daylight" id="daylight"><div class="sky"><div class="sun" id="dSun"></div><div class="haze"></div></div><div class="sunwash" id="sunwash"></div><div class="pools" id="pools"></div><div class="shafts" id="shafts"><b></b><b></b><b></b></div></div>
+<button class="liftBtn" id="liftBtn" aria-label="الأسانسير"><b>⇅</b> الأسانسير</button>
+</main>
 
 <section class="legend">
   <span><i class="d-run"></i>شغال</span>
@@ -228,7 +255,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.16</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build" dir="ltr">2026-12-06.17</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
@@ -297,6 +324,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
     <p class="flr" id="liftFlr">3</p>
     <p class="lbl" id="liftLbl">اختار الدور</p>
     <button class="fbtn" id="floorBtn">3</button>
+    <button class="xbtn" id="exitBtn">خروج للشارع</button>
   </div>
 </div>
 
@@ -661,7 +689,7 @@ function wanderStep(i){
   });
 }
 function jobOf(i){
-  var jobs=(data&&data.jobs)||[], P=ROSTER[i]; if(!P)return null;
+  var jobs=SUPPRESS_JOBS?[]:((data&&data.jobs)||[]), P=ROSTER[i]; if(!P)return null;
   for(var k=0;k<jobs.length;k++)if(jobs[k].person===P.n)return jobs[k];
   return null;
 }
@@ -671,7 +699,8 @@ function apply(i,instant){
   d.setAttribute('data-st',st);
   d.querySelector('.bdgTx').textContent=j?pct(j):'';
   var tm=d.querySelector('.tm'); if(tm)tm.textContent=(j&&st==='scheduled'&&j.next_at)?clockT(j.next_at):'';
-  var idle=!j||st==='done'||st==='queued';
+  var noJobs=SUPPRESS_JOBS||!data||!(data.jobs&&data.jobs.length);
+  var idle=noJobs?false:(!j||st==='done'||st==='queued');
   var home=[SLOTS[i][0],SLOTS[i][1]+62];
   if(idle){
     if(instant){ stopWander(i); place(ag,home); ag.setAttribute('data-zone','desk'); ag.setAttribute('data-act','desk'); }
@@ -689,14 +718,16 @@ function apply(i,instant){
   }
   updateBubble(i);
 }
+var SUPPRESS_JOBS=true; /* true while every old work task is cancelled: no counters, no desk badges, everyone at their desk */
 function render(){
   if(!data)return;
-  var jobs=data.jobs||[];
+  var jobs=SUPPRESS_JOBS?[]:(data.jobs||[]);
+  document.body.classList.toggle('nojobs',jobs.length===0);
   ROSTER.forEach(function(P,i){apply(i,false);});
   var running=jobs.filter(function(j){return j.state==='running'||j.state==='scheduled';}).length;
   var waiting=jobs.filter(function(j){return j.state==='waiting';}).length;
   var done=jobs.filter(function(j){return j.state==='done'||j.state==='queued';}).length;
-  chipsEl.innerHTML='<span class="chip"><i></i><b>'+running+'</b> شغال</span>'
+  chipsEl.innerHTML=jobs.length===0?'':'<span class="chip"><i></i><b>'+running+'</b> شغال</span>'
     +'<span class="chip w"><i></i><b>'+waiting+'</b> مستني منك</span>'
     +'<span class="chip d"><i></i><b>'+done+'</b> خلص</span>';
   barLeft.innerHTML='بيانات المكتب '+since(data.updated_at);
@@ -849,6 +880,16 @@ function applyTime(){
     sp2.setAttribute('opacity',(pOp*0.55).toFixed(3));
     sp2.setAttribute('transform','translate('+(sunX+70).toFixed(1)+',560) skewX('+(pSk*1.6).toFixed(2)+')');
   }
+  var dl=document.getElementById('daylight');
+  if(dl){
+    dl.classList.toggle('on',day);
+    var po=document.getElementById('pools'); if(po)po.style.opacity=(0.5+0.5*warm).toFixed(2);
+    var ds=document.getElementById('dSun'); if(ds)ds.style.left=(8+84*f).toFixed(1)+'%';
+    var sw=document.getElementById('sunwash');
+    if(sw){sw.style.setProperty('--sunx',(8+84*f).toFixed(1)+'%');sw.style.opacity=(0.42+0.58*warm).toFixed(2);}
+    var sf=document.getElementById('shafts');
+    if(sf)sf.style.opacity=day?(0.6+0.4*warm).toFixed(2):'0';
+  }
   var wash=document.getElementById('sunWash');
   if(wash){
     wash.setAttribute('cx',sunX.toFixed(1));
@@ -908,13 +949,26 @@ function enteredBefore(){try{return localStorage.getItem('msk.entered')==='1';}c
 document.getElementById('enterBtn').addEventListener('click',function(){
   lift.classList.add('on');
 });
+function setLiftBtn(){var b=document.getElementById('liftBtn');if(b)b.classList.toggle('on',entry.classList.contains('off'));}
 document.getElementById('floorBtn').addEventListener('click',function(){
   document.getElementById('liftLbl').textContent='الدور الثالث';
   doors.classList.add('open');
   setTimeout(function(){
     entry.classList.add('off');
+    setLiftBtn();
     try{localStorage.setItem('msk.entered','1');}catch(e){}
   },1100);
+});
+document.getElementById('liftBtn').addEventListener('click',function(){
+  entry.classList.remove('off');
+  lift.classList.add('on');
+  doors.classList.remove('open');
+  document.getElementById('liftFlr').textContent='3';
+  document.getElementById('liftLbl').textContent='الدور الثالث';
+});
+document.getElementById('exitBtn').addEventListener('click',function(){
+  lift.classList.remove('on');
+  doors.classList.remove('open');
 });
 
 /* ---------- start ---------- */
@@ -923,6 +977,7 @@ buildBuilding();
 fit();
 var SKIP_ENTRY=false;
 if(SKIP_ENTRY||enteredBefore())entry.classList.add('off');
+setLiftBtn();
 applyTime();
 setInterval(applyTime,20000);
 setInterval(function(){var t=cairo();clockEl.textContent=((t.h%12)||12)+':'+two(t.m)+(t.h<12?' ص':' م');},1000);
