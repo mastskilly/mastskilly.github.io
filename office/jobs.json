@@ -1,7 +1,7 @@
 {
   "title": "مكتب MASTSKILLY",
   "subtitle": "مين شغال على إيه دلوقتي",
-  "updated_at": "2026-12-06T13:18:21+02:00",
+  "updated_at": "2026-12-06T13:23:46+02:00",
   "jobs": [
     {
       "id": "vidiq-research",
@@ -9,18 +9,18 @@
       "short": "كريم",
       "state": "running",
       "doing": "بيحلل 100 فيديو على VidIQ: عناوين وهوك واحتفاظ",
-      "progress": 5,
-      "updated_at": "2026-12-06T13:18:21+02:00"
+      "progress": 15,
+      "updated_at": "2026-12-06T13:23:46+02:00"
     },
     {
       "id": "dashboard-report",
       "name": "بيان",
       "short": "بيان",
-      "state": "queued",
-      "doing": "مستني داتا كريم يعمل الداشبورد",
-      "progress": 0,
-      "idle": "chair",
-      "updated_at": "2026-12-06T13:18:21+02:00"
+      "state": "done",
+      "doing": "خلص تقرير الجمهور ووقت النشر",
+      "progress": 100,
+      "idle": "coffee",
+      "updated_at": "2026-12-06T13:23:46+02:00"
     }
   ]
 }
