@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.14">
+<meta name="build" content="2026-12-06.15">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -228,7 +228,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.14</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.15</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
@@ -304,14 +304,14 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 (function(){
 var SLOTS=[[84,400],[228,400],[372,400],[516,400],[84,620],[228,620],[372,620],[516,620]];
 var ROSTER=[
- {n:'كريم',r:'باحث',k:'karim'},
- {n:'يوسف',r:'سكريبتات',k:'youssef'},
- {n:'عمر',r:'مونتاج',k:'omar'},
- {n:'سلمى',r:'ديزاين',k:'salma'},
- {n:'آدم',r:'نشر',k:'adam'},
- {n:'نغم',r:'صوت',k:'nagham'},
- {n:'بيان',r:'',k:'bayan'},
- {n:'عمار',r:'برمجة',k:'ammar'}
+ {n:'كريم',r:'البحث والترند',k:'karim'},
+ {n:'يوسف',r:'كتابة السكريبت',k:'youssef'},
+ {n:'عمر',r:'المونتاج',k:'omar'},
+ {n:'سلمى',r:'التصميم',k:'salma'},
+ {n:'آدم',r:'النشر',k:'adam'},
+ {n:'نغم',r:'الصوت',k:'nagham'},
+ {n:'بيان',r:'التقارير',k:'bayan'},
+ {n:'عمار',r:'الموقع والبرمجة',k:'ammar'}
 ];
 var SPOTS={games:[[300,905],[348,948],[176,986]],cafe:[[470,968],[520,1000],[470,892]],
  green:[[300,1020],[420,1040]],phone:[[700,760]],meeting:[[660,200]],walk:[[380,760]],
@@ -556,8 +556,15 @@ function wpath(sx,sy,tx,ty){
   if(pts.length>1)o.push(pts[pts.length-1]);
   return o;
 }
+function idcShift(ag,p){
+  var el=ag.querySelector('.idc'); if(!el)return;
+  var dx=0;
+  if(p[0]>516)dx=516-p[0]; else if(p[0]<86)dx=86-p[0];
+  el.setAttribute('transform','translate('+dx.toFixed(1)+',-34)');
+}
 function place(ag,p){
   clearTimeout(ag._wt2); clearTimeout(ag._legT);
+  idcShift(ag,p);
   ag.style.transitionDuration='';
   ag.setAttribute('data-walk','0');
   ag.style.transform='translate('+p[0]+'px,'+p[1]+'px)';
@@ -576,6 +583,7 @@ function walkPath(ag,pts,done){
     ag.style.transform='translate('+p[0]+'px,'+p[1]+'px)';
     ag.setAttribute('data-px',p[0]); ag.setAttribute('data-py',p[1]);
     ag._pos=[p[0],p[1]];
+    idcShift(ag,p);
     ag.setAttribute('data-walk','1');
     ag._wt2=setTimeout(step,tt*1000+30);
   }
