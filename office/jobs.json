@@ -1,7 +1,7 @@
 {
   "title": "مكتب MASTSKILLY",
   "subtitle": "مين شغال على إيه دلوقتي",
-  "updated_at": "2026-12-06T15:02:21+02:00",
+  "updated_at": "2026-12-06T15:05:06+02:00",
   "jobs": [
     {
       "id": "notion-projects",
@@ -10,16 +10,16 @@
       "state": "running",
       "doing": "بيجهز صفحة الداشبورد وقاعدة المشاريع؛ المتبقي الحالة والاختيارات والفلاتر",
       "progress": 65,
-      "updated_at": "2026-12-06T15:02:21+02:00"
+      "updated_at": "2026-12-06T15:05:06+02:00"
     },
     {
       "id": "channel-analysis",
       "name": "تحليل القناة",
       "short": "تحليل القناة",
       "state": "running",
-      "doing": "بيطلب تحليل شامل لقناة MASTSKILLY من Studio وChatGPT",
-      "progress": 0,
-      "updated_at": "2026-12-06T15:02:21+02:00"
+      "doing": "بطلب تحليل القناة من ستوديو وبسأل ChatGPT وكلود",
+      "progress": 15,
+      "updated_at": "2026-12-06T15:05:06+02:00"
     }
   ]
 }
