@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.14p">
+<meta name="build" content="2026-12-06.15p">
 <title>معاينة مكتب MASTSKILLY</title>
 <style>
 :root{--light:#00DA6E;--dark:#003B19;--brand:#00B359}
@@ -52,7 +52,7 @@ box-shadow:0 -8px 26px rgba(0,0,0,.3);transform:translateY(115%);transition:tran
 </style>
 </head>
 <body>
-<div class="top"><span class="mk">M</span><b>معاينة المكتب</b><span class="cl"><span id="clock">--:--</span> · <b class="bd" dir="ltr">2026-12-06.14p</b></span></div>
+<div class="top"><span class="mk">M</span><b>معاينة المكتب</b><span class="cl"><span id="clock">--:--</span> · <b class="bd" dir="ltr">2026-12-06.15p</b></span></div>
 
 <div class="frame" id="frame">
   <img class="bg" id="bg" alt=""><div class="pan" id="pan"><img id="shot" alt=""><button class="hs" id="hs"></button></div>
@@ -126,7 +126,7 @@ window.addEventListener('resize',measure);
 
 /* team + cards */
 var NAMES={'كريم':'karim','يوسف':'youssef','عمر':'omar','سلمى':'salma','آدم':'adam','نغم':'nagham','بيان':'bayan','عمار':'ammar'};
-var TITLE={'كريم':'باحث','يوسف':'سكريبتات','عمر':'مونتاج','سلمى':'ديزاين','نغم':'صوت','آدم':'نشر','بيان':'تقارير','عمار':'برمجة'};
+var TITLE={'كريم':'البحث والترند','يوسف':'كتابة السكريبت','عمر':'المونتاج','سلمى':'التصميم','نغم':'الصوت','آدم':'النشر','بيان':'التقارير','عمار':'الموقع والبرمجة'};
 var data=null;
 function chipHTML(name){
   var f=NAMES[name];
@@ -149,12 +149,9 @@ function openCard(name){
   var f=NAMES[name];
   $('pav').innerHTML=f?'<img src="'+f+'.jpg" alt="">':name.slice(0,1);
   $('pname').textContent=name;
-  $('pwho').textContent=(j?j.name+' · ':'')+(TITLE[name]||'');
-  var st=j?j.state:'';
-  var line=j?(j.doing||''):'مستني شغل جديد.';
-  if(st==='done'||st==='queued') line='فاضي دلوقتي، جاهز لأول شغلانة جديدة. '+(j.doing||'');
-  if(st==='waiting') line=(j.doing||'')+' · مستني منك';
-  $('pwork').textContent=line;
+  $('pwho').textContent=(TITLE[name]||'');
+  $('pwork').textContent='';
+  $('pwork').style.display='none';
   $('pcard').classList.add('on');
 }
 $('px').addEventListener('click',function(){ $('pcard').classList.remove('on'); });
