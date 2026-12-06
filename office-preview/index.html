@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003B19">
+<meta name="build" content="2026-12-06.14p">
+<title>معاينة مكتب MASTSKILLY</title>
+<style>
+:root{--light:#00DA6E;--dark:#003B19;--brand:#00B359}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0B1116;color:#fff;direction:rtl;display:flex;flex-direction:column;overflow:hidden;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.top{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 11px;background:linear-gradient(180deg,#004A20,#003B19);border-bottom:2px solid var(--brand);font-size:12px}
+.top .mk{width:26px;height:26px;border-radius:8px;background:var(--light);color:var(--dark);font-weight:800;display:grid;place-items:center;font-size:14px}
+.top b{font-size:13px}
+.top .cl{margin-inline-start:auto;font-size:11px;color:#BFE9CF;font-variant-numeric:tabular-nums}
+.top .bd{font-size:8px;color:#7FA98E;font-weight:600}
+.frame{flex:1 1 auto;position:relative;overflow:hidden;background:#070B09}
+.bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(22px) brightness(.42);transform:scale(1.04)}
+.pan{position:absolute;top:50%;left:0;width:100%;aspect-ratio:16/9;transform:translateY(-50%)}
+.pan img{width:100%;height:100%;display:block;object-fit:contain;opacity:1;transition:opacity .35s ease}
+.pan img.fade{opacity:0}
+.hs{position:absolute;border:0;background:rgba(0,218,110,.16);box-shadow:0 0 0 2px rgba(0,218,110,.85) inset,0 6px 18px rgba(0,0,0,.35);
+border-radius:14px;color:#fff;font-family:inherit;font-size:12px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;
+text-shadow:0 1px 3px rgba(0,0,0,.8);transition:background .2s;animation:hsPulse 2.6s ease-in-out infinite}
+@keyframes hsPulse{0%,100%{background:rgba(0,218,110,.14)}50%{background:rgba(0,218,110,.32)}}
+.hs:active{background:rgba(0,218,110,.5)}
+.hs.off{display:none}
+.cap{position:absolute;inset-inline:0;bottom:0;padding:40px 16px 12px;pointer-events:none;text-align:center;
+background:linear-gradient(0deg,rgba(4,9,7,.94) 10%,rgba(4,9,7,.55) 55%,rgba(4,9,7,0))}
+.cap b{display:block;font-size:15px;font-weight:800;color:#fff}
+.cap i{display:block;font-style:normal;font-size:10.5px;color:#9FC4B2;margin-top:5px}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 11px;background:#0E1A15;border-top:1px solid #1E2E26;font-size:11px;color:#9FC4B2}
+.bar button{border:0;border-radius:99px;background:#173026;color:#CFEEDC;font-family:inherit;font-size:11px;font-weight:700;padding:6px 14px}
+.bar button:disabled{opacity:.35}
+.team{position:absolute;inset-inline:0;bottom:96px;display:none;gap:7px;padding:0 10px;overflow-x:auto;scrollbar-width:none;z-index:2}
+.team.on{display:flex}
+.team::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;width:46px;text-align:center;border:0;background:none;padding:0;font-family:inherit;cursor:pointer}
+.chip img,.chip .ini{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--light);background:#173026;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.chip span{display:block;font-size:9px;color:#EAF6EE;margin-top:3px;text-shadow:0 1px 3px #000}
+.pcard{position:fixed;inset-inline:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;color:#111;border-radius:18px 18px 0 0;padding:14px 16px 20px;
+box-shadow:0 -8px 26px rgba(0,0,0,.3);transform:translateY(115%);transition:transform .26s ease;z-index:9;display:flex;gap:12px;align-items:flex-start}
+.pcard.on{transform:translateY(0)}
+.pcard .av{width:60px;height:60px;border-radius:16px;flex:0 0 auto;overflow:hidden;border:2px solid var(--light);background:#E6FBEF;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--dark)}
+.pcard .av img{width:100%;height:100%;object-fit:cover}
+.pcard h2{margin:2px 0 0;font-size:15px;font-weight:800}
+.pcard .who{display:block;font-size:10.5px;color:#6A716A;font-weight:600;margin-top:3px}
+.pcard p{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:#333}
+.pcard .x{position:absolute;top:8px;left:10px;border:0;background:#F2F2F2;color:#444;width:26px;height:26px;border-radius:50%;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><span class="mk">M</span><b>معاينة المكتب</b><span class="cl"><span id="clock">--:--</span> · <b class="bd">2026-12-06.14p</b></span></div>
+
+<div class="frame" id="frame">
+  <img class="bg" id="bg" alt=""><div class="pan" id="pan"><img id="shot" alt=""><button class="hs" id="hs"></button></div>
+  <div class="team" id="team"></div>
+  <div class="cap" id="cap"></div>
+</div>
+
+<div class="bar"><button id="back">رجوع</button><span id="step">1 / 5</span></div>
+
+<div class="pcard" id="pcard">
+  <button class="x" id="px">×</button>
+  <div class="av" id="pav"></div>
+  <div style="flex:1 1 auto;min-width:0"><h2 id="pname"></h2><span class="who" id="pwho"></span><p id="pwork"></p></div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var frame=$('frame'),pan=$('pan'),shot=$('shot'),hs=$('hs'),cap=$('cap'),teamEl=$('team'),back=$('back'),step=$('step');
+var ORDER=['ext','ent','lob','lift','open','floor'];
+var S={
+ ext:{d:'ext-day',n:'ext-night',cap:'مبنى MASTSKILLY · الشارع',hs:{l:52,t:66,w:24,h:26,label:'ادخل المبنى',go:'ent'}},
+ ent:{d:'entrance',n:'entrance',cap:'مدخل المبنى',hs:{l:43,t:42,w:24,h:32,label:'افتح الباب',go:'lob'}},
+ lob:{d:'lobby-day',n:'lobby-night',cap:'اللوبي',hs:{l:74,t:20,w:24,h:48,label:'الأسانسير',go:'lift'}},
+ lift:{d:'lift-closed',n:'lift-closed',cap:'الأسانسير · الدور الأرضي',hs:{l:35,t:20,w:30,h:64,label:'اضغط ٣',go:'open'}},
+ open:{d:'lift-open',n:'lift-open',cap:'الأبواب فتحت',hs:{l:35,t:20,w:30,h:64,label:'اطلع للدور التالت',go:'floor'}},
+ floor:{d:'floor-day',n:'floor-night',cap:'الدور التالت · مكتب الفريق',hs:null}
+};
+var stage='ext', off=0, maxOff=0, drag=null;
+
+function cairoH(){
+  try{
+    var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false});
+    var o={};f.formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});
+    return parseInt(o.hour,10)%24+parseInt(o.minute,10)/60;
+  }catch(e){var d=new Date();return d.getHours()+d.getMinutes()/60;}
+}
+function isDay(){var h=cairoH();return h>=6&&h<18;}
+function tickClock(){
+  var h=cairoH(), hh=Math.floor(h), mm=Math.round((h-hh)*60);
+  $('clock').textContent=((hh%12)||12)+':'+(mm<10?'0'+mm:mm)+(hh<12?' ص':' م');
+}
+function measure(){}
+function clampOff(){}
+function centerOn(l){}
+function paint(){
+  var s=S[stage], name=isDay()?s.d:s.n;
+  if(shot.getAttribute('src')!==name+'.webp'){
+    shot.classList.add('fade');
+    setTimeout(function(){ shot.src=name+'.webp'; $('bg').src=name+'.webp'; shot.classList.remove('fade'); },160);
+  }
+  cap.innerHTML='<b>'+s.cap+'</b><i>'+(s.hs?('اضغط «'+s.hs.label+'»'):'دوس على أي حد تشوف شغله')+'</i>';
+  if(s.hs){
+    hs.classList.remove('off');
+    hs.style.left=s.hs.l+'%'; hs.style.top=s.hs.t+'%';
+    hs.style.width=s.hs.w+'%'; hs.style.height=s.hs.h+'%';
+    hs.textContent=s.hs.label;
+  }else{ hs.classList.add('off'); }
+  teamEl.classList.toggle('on',stage==='floor');
+  back.disabled=(stage==='ext');
+  step.textContent=(ORDER.indexOf(stage)+1)+' / 5';
+  measure();
+  if(s.hs)centerOn(s.hs.l+s.hs.w/2); else centerOn(50);
+}
+function go(n){ if(!S[n])return; stage=n; paint(); }
+
+hs.addEventListener('click',function(){ if(S[stage].hs)go(S[stage].hs.go); });
+back.addEventListener('click',function(){ var i=ORDER.indexOf(stage); if(i>0)go(ORDER[i-1]); });
+
+window.addEventListener('resize',measure);
+
+/* team + cards */
+var NAMES={'كريم':'karim','يوسف':'youssef','عمر':'omar','سلمى':'salma','آدم':'adam','نغم':'nagham','بيان':'bayan','عمار':'ammar'};
+var TITLE={'كريم':'باحث','يوسف':'سكريبتات','عمر':'مونتاج','سلمى':'ديزاين','نغم':'صوت','آدم':'نشر','بيان':'تقارير','عمار':'برمجة'};
+var data=null;
+function chipHTML(name){
+  var f=NAMES[name];
+  return '<button class="chip" data-n="'+name+'">'+(f?'<img src="'+f+'.jpg" alt="">':'<span class="ini">'+name.slice(0,1)+'</span>')
+    +'<span>'+name+'</span></button>';
+}
+function buildTeam(){
+  var jobs=(data&&data.jobs)||[];
+  var seen={},h='';
+  jobs.forEach(function(j){ if(j.person&&!seen[j.person]){seen[j.person]=1;h+=chipHTML(j.person);} });
+  ['كريم','يوسف','عمر','سلمى','آدم','نغم','بيان','عمار'].forEach(function(n){ if(!seen[n])h+=chipHTML(n); });
+  teamEl.innerHTML=h;
+  [].forEach.call(teamEl.querySelectorAll('.chip'),function(b){
+    b.addEventListener('click',function(){ openCard(b.dataset.n); });
+  });
+}
+function openCard(name){
+  var jobs=(data&&data.jobs)||[];
+  var j=jobs.filter(function(x){return x.person===name;})[0];
+  var f=NAMES[name];
+  $('pav').innerHTML=f?'<img src="'+f+'.jpg" alt="">':name.slice(0,1);
+  $('pname').textContent=name;
+  $('pwho').textContent=(j?j.name+' · ':'')+(TITLE[name]||'');
+  var st=j?j.state:'';
+  var line=j?(j.doing||''):'مستني شغل جديد.';
+  if(st==='done'||st==='queued') line='فاضي دلوقتي، جاهز لأول شغلانة جديدة. '+(j.doing||'');
+  if(st==='waiting') line=(j.doing||'')+' · مستني منك';
+  $('pwork').textContent=line;
+  $('pcard').classList.add('on');
+}
+$('px').addEventListener('click',function(){ $('pcard').classList.remove('on'); });
+
+/* data */
+fetch('../office/jobs.json?t='+Date.now(),{cache:'no-store'})
+  .then(function(r){ if(!r.ok)throw 0; return r.json(); })
+  .then(function(d){ data=d; buildTeam(); })
+  .catch(function(){ buildTeam(); });
+
+/* start */
+tickClock(); setInterval(tickClock,15000);
+paint();
+setInterval(function(){ paint(); },60000);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden){tickClock();paint();} });
+})();
+</script>
+</body>
+</html>
