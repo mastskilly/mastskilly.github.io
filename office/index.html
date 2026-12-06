@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.17">
+<meta name="build" content="2026-12-06.19">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,8 +27,7 @@ h1{margin:0;font-size:13.5px;font-weight:800;white-space:nowrap}
 #clock{font-variant-numeric:tabular-nums;font-weight:700;color:#DFF7E7}
 .chips{display:flex;gap:5px;flex:0 0 auto}
 body.nojobs .desk .mk,body.nojobs .desk .badgeRing,body.nojobs .desk .bdgTx{display:none}
-body.nojobs .legend{display:none}
-body.nojobs .liftBtn{bottom:14px}
+
 .chip{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:3px 8px;font-size:9px;color:#E8F6ED}
 .chip i{width:6px;height:6px;border-radius:50%;background:var(--light);display:block}
 .chip.w i{background:#fff}.chip.d i{background:#7FBF9B}
@@ -107,7 +106,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 .pcard .role{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;border-radius:99px;padding:3px 9px;background:#E6FBEF;color:#00662F}
 .pcard .role.own{background:#003B19;color:#fff}
 .pcard .role.free{background:#EFEFEF;color:#5A615A}
-.pcard p{margin:8px 0 0;font-size:12.5px;color:#333;line-height:1.5}
+.pcard p{margin:9px 0 0;padding-top:8px;border-top:1px solid #ECECEC;font-size:11px;font-weight:600;color:#6A716A;line-height:1.45}
 .pcard .x{position:absolute;top:8px;left:10px;border:0;background:#F2F2F2;color:#444;width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1}
 .pcard .col{flex:1 1 auto;min-width:0}
 
@@ -255,7 +254,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build" dir="ltr">2026-12-06.17</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build" dir="ltr">2026-12-06.19</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
@@ -636,6 +635,7 @@ function updateBubble(i){
   bubbles[i].style.transform='translate('+p[0]+'px,'+(p[1]-60)+'px)';
   bubbles[i].setAttribute('data-on',idle?'1':'0');
   bubbles[i].querySelector('.btx').textContent=idle?(ZBUB[ag.getAttribute('data-zone')]||(j&&j.bubble)||''):'';
+  refreshStat();
 }
 function startWander(i){
   var ag=agents[i]; if(!ag||ag._wander||wreduced)return;
@@ -699,8 +699,7 @@ function apply(i,instant){
   d.setAttribute('data-st',st);
   d.querySelector('.bdgTx').textContent=j?pct(j):'';
   var tm=d.querySelector('.tm'); if(tm)tm.textContent=(j&&st==='scheduled'&&j.next_at)?clockT(j.next_at):'';
-  var noJobs=SUPPRESS_JOBS||!data||!(data.jobs&&data.jobs.length);
-  var idle=noJobs?false:(!j||st==='done'||st==='queued');
+  var idle=!j||st==='done'||st==='queued';
   var home=[SLOTS[i][0],SLOTS[i][1]+62];
   if(idle){
     if(instant){ stopWander(i); place(ag,home); ag.setAttribute('data-zone','desk'); ag.setAttribute('data-act','desk'); }
@@ -718,7 +717,7 @@ function apply(i,instant){
   }
   updateBubble(i);
 }
-var SUPPRESS_JOBS=true; /* true while every old work task is cancelled: no counters, no desk badges, everyone at their desk */
+var SUPPRESS_JOBS=false; /* counters and desk badges always read the real job list; zero when it is empty */
 function render(){
   if(!data)return;
   var jobs=SUPPRESS_JOBS?[]:(data.jobs||[]);
@@ -727,7 +726,7 @@ function render(){
   var running=jobs.filter(function(j){return j.state==='running'||j.state==='scheduled';}).length;
   var waiting=jobs.filter(function(j){return j.state==='waiting';}).length;
   var done=jobs.filter(function(j){return j.state==='done'||j.state==='queued';}).length;
-  chipsEl.innerHTML=jobs.length===0?'':'<span class="chip"><i></i><b>'+running+'</b> شغال</span>'
+  chipsEl.innerHTML='<span class="chip"><i></i><b>'+running+'</b> شغال</span>'
     +'<span class="chip w"><i></i><b>'+waiting+'</b> مستني منك</span>'
     +'<span class="chip d"><i></i><b>'+done+'</b> خلص</span>';
   barLeft.innerHTML='بيانات المكتب '+since(data.updated_at);
@@ -754,6 +753,19 @@ function avatarFor(i,j){
   var p=PEOPLE[j.id], ch=j.person?j.person.slice(0,1):(p?p.i:(j.short||'؟').slice(0,2));
   return '<span style="width:100%;height:100%;display:grid;place-items:center;background:'+SHIRT[i%SHIRT.length]+';color:#fff;font-weight:800;font-size:20px">'+ch+'</span>';
 }
+var IDLEL={desk:'قاعد على مكتبه',walk:'بيتمشى',games:'بيلعب بلياردو',green:'قاعد في الحديقة',cafe:'بيشرب قهوة',phone:'واقف على التليفون',meeting:'في قاعة الاجتماعات'};
+function statLine(i){
+  var j=jobOf(i), ag=agents[i], z=ag?ag.getAttribute('data-zone'):'desk';
+  if(j&&j.state&&j.state!=='done'&&j.state!=='queued'){
+    return 'شغال على '+(j.name||j.short||'')+' · '+pct(j)+'%';
+  }
+  return IDLEL[z]||'لا يعمل';
+}
+function refreshStat(){
+  if(!card.classList.contains('on')||sel<0)return;
+  if(cWork.style.display==='none')return;
+  cWork.textContent=statLine(sel);
+}
 function openJobCard(i,silent){
   var P=ROSTER[i]; if(!P)return;
   sel=i;
@@ -763,8 +775,8 @@ function openJobCard(i,silent){
   cWho.style.display='block';
   cWho.textContent=P.r||'';
   cRole.style.display='none';
-  cWork.style.display='none';
-  cWork.textContent='';
+  cWork.style.display='block';
+  cWork.textContent=statLine(i);
   if(!silent)card.classList.add('on');
 }
 function ini(ch,bg){return '<span style="width:100%;height:100%;display:grid;place-items:center;background:'+bg+';color:#fff;font-weight:800;font-size:22px">'+ch+'</span>';}
