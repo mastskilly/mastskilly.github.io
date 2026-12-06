@@ -110,10 +110,17 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translate
       <stop offset="0" stop-color="#6B4A20" stop-opacity=".20"/><stop offset=".55" stop-color="#6B4A20" stop-opacity=".05"/><stop offset="1" stop-color="#6B4A20" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFF8E4" stop-opacity=".55"/><stop offset="1" stop-color="#FFF8E4" stop-opacity="0"/>
+      <stop offset="0" stop-color="#FFF8E4" stop-opacity=".75"/><stop offset=".6" stop-color="#FFF3D2" stop-opacity=".22"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6DE" stop-opacity=".5"/><stop offset=".45" stop-color="#FFEFC6" stop-opacity=".16"/><stop offset="1" stop-color="#FFEFC6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A2408" stop-opacity="0"/><stop offset=".5" stop-color="#3A2408" stop-opacity=".04"/><stop offset="1" stop-color="#3A2408" stop-opacity=".13"/>
     </linearGradient>
     <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <filter id="beam" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
   </defs>
 
   <rect width="390" height="800" fill="url(#wood)"/>
@@ -128,9 +135,16 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translate
     <path d="M0 41c60-3 120 3 180 0s120-4 210-1M0 96c70 3 140-3 210 0s100 3 180 1M0 165c80-2 150 3 230 0s90-2 160 0M0 238c60 3 130-2 200 1s120 2 190-1M0 305c70-3 140 2 210 0s110-3 180 0M0 380c80 2 150-3 220 0s100 2 170 0M0 452c60-3 130 2 200 0s120-2 190 1M0 530c70 2 140-3 210 0s110 3 180 0M0 600c80-3 150 2 220 0s100-2 170 1M0 668c60 2 130-3 200 0s120 3 190 0M0 740c70-2 140 3 210 0s110-2 180 0"/>
   </g>
 
-  <rect x="0" y="24" width="390" height="150" fill="url(#amb)"/>
-  <rect x="0" y="560" width="390" height="240" fill="#7A5522" opacity=".07"/>
-  <path d="M0 24h390v104L0 110z" fill="url(#sun)" opacity=".38"/>
+  <rect x="0" y="24" width="390" height="170" fill="url(#amb)"/>
+  <rect x="0" y="24" width="390" height="330" fill="url(#warm)"/>
+  <g fill="#FFF6DC" filter="url(#beam)">
+    <path d="M14 25h58l-52 210H-34z" opacity=".3"/>
+    <path d="M132 25h64l-40 236H74z" opacity=".22"/>
+    <path d="M256 25h62l-26 210H196z" opacity=".26"/>
+  </g>
+  <path d="M0 24h390v120L0 128z" fill="url(#sun)" opacity=".5"/>
+  <rect x="0" y="24" width="390" height="34" fill="#FFFDF2" opacity=".34"/>
+  <rect x="0" y="24" width="390" height="776" fill="url(#dim)"/>
 
   <rect x="0" y="0" width="390" height="25" fill="#F5F2EA"/>
   <rect x="0" y="21" width="390" height="4" fill="#E4DFD2"/>
@@ -269,6 +283,10 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translate
     <rect x="212" y="748" width="24" height="16" rx="2" fill="#FFFFFF" stroke="#E0DACC" stroke-width=".7"/>
     <g fill="#D8D2C2"><circle cx="224" cy="756" r="3"/><circle cx="232" cy="756" r="3"/><circle cx="240" cy="756" r="3"/></g>
   </g>
+  <g id="daylight" pointer-events="none">
+    <rect x="0" y="196" width="390" height="150" fill="#FFF1C9" opacity=".14"/>
+    <rect x="0" y="24" width="390" height="46" fill="#FFF9EA" opacity=".22"/>
+  </g>
   <g id="meetingPeople"></g>
   <g id="desks"></g>
   <g id="agents"></g>
@@ -335,7 +353,7 @@ function arms(pose,skin,shirt){
 function person(o){
   var sc=o.sc||1, st=o.hs||'short', hair=o.hair||'#2A211A', skin=o.skin||'#E3B48C', shirt=o.shirt||'#2F4858', pose=o.pose||'type';
   return '<g transform="scale('+sc+')">'
-   +'<ellipse cx="0" cy="8.4" rx="14.2" ry="9.2" fill="#5A3D1C" opacity=".22" filter="url(#soft2)"/>'
+   +'<ellipse cx="-4" cy="10.4" rx="15.4" ry="7.6" fill="#4A3010" opacity=".24" filter="url(#soft2)"/>'
    +(o.legs?'<g class="legs"><ellipse cx="-5.4" cy="11.4" rx="3.8" ry="6.6" fill="#39424E"/><ellipse cx="5.4" cy="11.4" rx="3.8" ry="6.6" fill="#39424E"/></g>':'')
    +'<path d="M-13.2 2.6a13.2 10.6 0 0 1 26.4 0z" fill="'+shirt+'"/>'
    +'<path d="M-12.4 -2.4a12.6 8.4 0 0 1 24.8 0" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity=".16"/>'
@@ -387,7 +405,8 @@ function monitor(cx,y){
 function deskMarkup(i){
   var s=SLOTS[i], cx=s[0], y=s[1], L=cx-44, W=88, D=54;
   return '<g class="desk" data-i="'+i+'" data-st="running">'
-   +'<rect x="'+(L-1)+'" y="'+(y+3)+'" width="'+(W+2)+'" height="'+(D+8)+'" rx="4" fill="#6B4A20" opacity=".26" filter="url(#soft)"/>'
+   +'<rect x="'+(L-1)+'" y="'+(y+3)+'" width="'+(W+2)+'" height="'+(D+8)+'" rx="4" fill="#6B4A20" opacity=".20" filter="url(#soft)"/>'
+   +'<rect x="'+(L-9)+'" y="'+(y+13)+'" width="'+(W+2)+'" height="'+(D+10)+'" rx="5" fill="#5A3A12" opacity=".12" filter="url(#soft)"/>'
    +'<rect x="'+(L-5)+'" y="'+(y-11)+'" width="6" height="'+(D+26)+'" rx="1.8" fill="#E9E9E4" stroke="#D3D3CC" stroke-width=".6"/>'
    +'<rect x="'+(cx+40)+'" y="'+(y-11)+'" width="6" height="'+(D+26)+'" rx="1.8" fill="#E9E9E4" stroke="#D3D3CC" stroke-width=".6"/>'
    +'<rect x="'+(L-5)+'" y="'+(y-11)+'" width="'+(W+10)+'" height="13" rx="2" fill="#F2F2ED" stroke="#D8D8D1" stroke-width=".6"/>'
@@ -402,6 +421,7 @@ function deskMarkup(i){
    +'<circle cx="'+(cx-23)+'" cy="'+(y+36)+'" r="3" fill="#FFFFFF" stroke="#DEDED8" stroke-width=".6"/>'
    +'<rect x="'+(cx-33)+'" y="'+(y+8)+'" width="12" height="9" rx="1" fill="#FFFFFF" stroke="#E7E7E1" stroke-width=".5" transform="rotate(-8 '+(cx-27)+' '+(y+12)+')"/>'
    +'<g transform="translate('+(cx+31)+','+(y+11)+')"><circle cx="0" cy="-2" r="3.4" fill="#3E9A63"/><circle cx="-3" cy="1" r="3" fill="#2E7D4F"/><circle cx="3" cy="1" r="3" fill="#2E7D4F"/><rect x="-3" y="1.5" width="6" height="5" rx="1.4" fill="#C98B5E"/></g>'
+   +'<ellipse cx="'+(cx-5)+'" cy="'+(y+70)+'" rx="16" ry="7" fill="#5A3A12" opacity=".16" filter="url(#soft2)"/>'
    +'<g class="swivel" style="animation-delay:'+(i*0.7)+'s">'
    +'<path d="M'+cx+' '+(y+62)+'l-11 7M'+cx+' '+(y+62)+'l11 7M'+cx+' '+(y+62)+'l-13-2M'+cx+' '+(y+62)+'l13-2M'+cx+' '+(y+62)+'v-13" stroke="#A6ADB3" stroke-width="1.4" stroke-linecap="round"/>'
    +'<circle cx="'+cx+'" cy="'+(y+62)+'" r="10" fill="#33383D"/><circle cx="'+cx+'" cy="'+(y+62)+'" r="5.2" fill="#454B51"/>'
@@ -469,8 +489,8 @@ function apply(j,i,instant){
   var act='desk', pos=[SLOTS[i][0],SLOTS[i][1]+62];
   if(idle){
     act=j.idle||'sofa';
-    var list=WANDER[act]||WANDER.sofa, k=(agentSpot[i]||0)%list.length;
-    pos=list[k];
+    var z=ZONES[act]||ZONES.sofa;
+    pos=[z[0]+((i*13)%3)*8-8, z[1]+((i*7)%3)*7-7];
   }
   var moved=(ag.getAttribute('data-act')!==act)||(ag.getAttribute('data-px')!==String(pos[0]))||(ag.getAttribute('data-py')!==String(pos[1]));
   ag.setAttribute('data-act',act);
@@ -533,16 +553,7 @@ sheet.addEventListener('pointerdown',function(e){e.stopPropagation();});
 load();
 setInterval(load,45000);
 setInterval(function(){ if(data)render(); },20000);
-setInterval(function(){
-  if(!data)return;
-  var jobs=data.jobs||[], tick=++wanderTick;
-  jobs.forEach(function(j,i){
-    if(j.state!=='done'&&j.state!=='queued')return;
-    if((i+tick)%3!==0)return;
-    agentSpot[i]=(agentSpot[i]||0)+1;
-    apply(j,i,false);
-  });
-},13000);
+
 })();
 </script>
 </body>
