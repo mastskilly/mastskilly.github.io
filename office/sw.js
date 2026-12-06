@@ -1,7 +1,8 @@
 /* MASTSKILLY office - service worker
-   Purpose: installability only. It NEVER serves a cached document or asset.
-   Every request goes to the network, bypassing the HTTP cache. */
-var VERSION = '2026-12-06-4';
+   Purpose: installability only. It never serves a cached document or asset.
+   Every request goes to the network. Navigations get a unique query so no CDN
+   or browser cache can answer with an older build. */
+var VERSION = '2026-12-06-5';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
@@ -16,10 +17,16 @@ self.addEventListener('activate', function (e) {
 });
 
 self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request, { cache: 'no-store' }).catch(function () {
-      return fetch(e.request, { cache: 'reload' });
-    })
-  );
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    var bust = url.pathname + (url.search ? url.search + '&' : '?') + 'fresh=' + Date.now();
+    e.respondWith(fetch(new Request(bust, { cache: 'reload', credentials: 'same-origin' })));
+    return;
+  }
+
+  e.respondWith(fetch(req, { cache: 'no-store' }));
 });
