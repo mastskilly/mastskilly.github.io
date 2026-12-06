@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="b1">
+<meta name="build" content="2026-12-06.4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,6 +37,7 @@ h1{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.1px;white-space:now
 .d-run{background:var(--light)}.d-wait{background:var(--dark)}.d-sch{background:var(--brand)}.d-done{background:#B9C0C6}
 .bar{flex:0 0 auto;background:#fff;padding:4px 11px 6px;font-size:9.5px;color:#5A615A;display:flex;justify-content:space-between;gap:8px;border-top:1px solid #F0EADF}
 .bar b{color:#003B19}
+.bar .bd{color:#9AA1A7;font-weight:600;font-size:8px;letter-spacing:.2px}
 .sheet{position:fixed;inset-inline:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;
 padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translateY(112%);transition:transform .28s ease;z-index:5}
 .sheet.on{transform:translateY(0)}
@@ -390,7 +391,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translate
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>دوس على مكتب</span></div>
+<div class="bar"><span id="barLeft">…</span><span>دوس على مكتب <b class="bd" id="build">2026-12-06.4</b></span></div>
 
 <div class="sheet" id="sheet">
   <button class="x" id="close" aria-label="قفل">×</button>
