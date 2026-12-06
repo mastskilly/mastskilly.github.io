@@ -1,15 +1,15 @@
 {
   "title": "مكتب MASTSKILLY",
   "subtitle": "مين شغال على إيه دلوقتي",
-  "updated_at": "2026-12-06T16:43:33+02:00",
+  "updated_at": "2026-12-06T19:45:00+02:00",
   "jobs": [
     {
       "id": "youtube-publishing",
       "name": "النشر على يوتيوب",
       "short": "النشر على يوتيوب",
       "state": "done",
-      "doing": "اترفع واتجدول الشورتان: فيديو أدوات Claude Code النهارده 7 مساءً، وفيديو Antigravity بكرة 2 صباحًا بتوقيت القاهرة",
-      "updated_at": "2026-12-06T16:43:33+02:00",
+      "doing": "فيديو Claude Code نزل على يوتيوب، فيديو Antigravity لسه مجدول لبكرة 2 صباحًا بتوقيت القاهرة",
+      "updated_at": "2026-12-06T19:45:00+02:00",
       "person": "النشر على يوتيوب",
       "progress": 100,
       "idle": "coffee",
