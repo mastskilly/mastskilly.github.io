@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.15p">
+<meta name="build" content="2026-12-06.16p">
 <title>معاينة مكتب MASTSKILLY</title>
 <style>
 :root{--light:#00DA6E;--dark:#003B19;--brand:#00B359}
@@ -40,6 +40,14 @@ text-shadow:0 1px 3px rgba(0,0,0,.8);transition:background .2s;animation:hsPulse
 .chip{flex:0 0 auto;width:40px;text-align:center;border:0;background:none;padding:0;font-family:inherit;cursor:pointer}
 .chip img,.chip .ini{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--light);background:#173026;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
 .chip span{display:block;font-size:9px;color:#EAF6EE;margin-top:3px;text-shadow:0 1px 3px #000}
+.sunlight{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
+.sunlight.on{opacity:1}
+.sunlight i{position:absolute;inset:0;background:radial-gradient(66% 58% at 78% 2%,rgba(255,242,186,.78) 0%,rgba(255,236,166,.34) 40%,rgba(255,236,166,0) 76%)}
+.sunlight u{position:absolute;top:2%;right:14%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,244,.95) 0%,rgba(255,246,204,.6) 26%,rgba(255,240,180,0) 70%);filter:blur(6px)}
+.sunlight b{position:absolute;top:-14%;height:140%;width:17%;background:linear-gradient(180deg,rgba(255,253,238,.82) 0%,rgba(255,247,212,.34) 56%,rgba(255,247,212,0) 100%);filter:blur(10px);transform:skewX(-16deg)}
+.sunlight b:nth-child(2){left:46%}
+.sunlight b:nth-child(3){left:66%;width:21%;opacity:.75}
+.bar .alt{background:#00DA6E;color:#003B19}
 .pcard{position:fixed;inset-inline:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;color:#111;border-radius:18px 18px 0 0;padding:14px 16px 20px;
 box-shadow:0 -8px 26px rgba(0,0,0,.3);transform:translateY(115%);transition:transform .26s ease;z-index:9;display:flex;gap:12px;align-items:flex-start}
 .pcard.on{transform:translateY(0)}
@@ -52,15 +60,15 @@ box-shadow:0 -8px 26px rgba(0,0,0,.3);transform:translateY(115%);transition:tran
 </style>
 </head>
 <body>
-<div class="top"><span class="mk">M</span><b>معاينة المكتب</b><span class="cl"><span id="clock">--:--</span> · <b class="bd" dir="ltr">2026-12-06.15p</b></span></div>
+<div class="top"><span class="mk">M</span><b>معاينة المكتب</b><span class="cl"><span id="clock">--:--</span> · <b class="bd" dir="ltr">2026-12-06.16p</b></span></div>
 
 <div class="frame" id="frame">
-  <img class="bg" id="bg" alt=""><div class="pan" id="pan"><img id="shot" alt=""><button class="hs" id="hs"></button></div>
+  <img class="bg" id="bg" alt=""><div class="pan" id="pan"><img id="shot" alt=""><div class="sunlight" id="sunlight"><i></i><u></u><b></b><b></b></div><button class="hs" id="hs"></button></div>
   <div class="team" id="team"></div>
   <div class="cap" id="cap"></div>
 </div>
 
-<div class="bar"><button id="back">رجوع</button><span id="step" dir="ltr">1 / 5</span></div>
+<div class="bar"><button id="back">رجوع</button><button id="alt" class="alt" hidden></button><span id="step" dir="ltr">1 / 6</span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="px">×</button>
@@ -111,6 +119,13 @@ function paint(){
     hs.style.width=s.hs.w+'%'; hs.style.height=s.hs.h+'%';
     hs.textContent=s.hs.label;
   }else{ hs.classList.add('off'); }
+  var alt=$('alt');
+  if(stage==='floor'){alt.hidden=false;alt.textContent='الأسانسير';alt.dataset.go='lift';}
+  else if(stage==='lift'||stage==='open'){alt.hidden=false;alt.textContent='خروج للشارع';alt.dataset.go='ext';}
+  else {alt.hidden=true;alt.dataset.go='';}
+  var sl=$('sunlight');
+  if(sl)sl.classList.toggle('on',isDay());
+  shot.style.filter=isDay()?'saturate(1.05) brightness(1.03)':'none';
   teamEl.classList.toggle('on',stage==='floor');
   back.disabled=(stage==='ext');
   step.textContent=(ORDER.indexOf(stage)+1)+' / '+ORDER.length;
@@ -120,6 +135,7 @@ function paint(){
 function go(n){ if(!S[n])return; stage=n; paint(); }
 
 hs.addEventListener('click',function(){ if(S[stage].hs)go(S[stage].hs.go); });
+$('alt').addEventListener('click',function(){var g=this.dataset.go;if(g)go(g);});
 back.addEventListener('click',function(){ var i=ORDER.indexOf(stage); if(i>0)go(ORDER[i-1]); });
 
 window.addEventListener('resize',measure);
