@@ -1,29 +1,8 @@
 {
   "title": "مكتب MASTSKILLY",
   "subtitle": "مين شغال على إيه دلوقتي",
-  "updated_at": "2026-12-06T14:31:32+02:00",
+  "updated_at": "2026-12-06T15:02:21+02:00",
   "jobs": [
-    {
-      "id": "vidiq-research",
-      "name": "كريم",
-      "short": "كريم",
-      "state": "done",
-      "doing": "خلص تحليل 100 فيديو، قرأ 30 هوك من النصوص الحقيقية، وطلع 10 أنماط مع ملخص مكتوب",
-      "progress": 100,
-      "updated_at": "2026-12-06T14:31:32+02:00",
-      "idle": "coffee",
-      "bubble": "خلصت الهوكس"
-    },
-    {
-      "id": "dashboard-report",
-      "name": "بيان",
-      "short": "بيان",
-      "state": "done",
-      "doing": "نشر داشبورد الهوكس وسلّمه",
-      "progress": 100,
-      "updated_at": "2026-12-06T14:31:32+02:00",
-      "idle": "chair"
-    },
     {
       "id": "notion-projects",
       "name": "نوشن",
@@ -31,7 +10,16 @@
       "state": "running",
       "doing": "بيجهز صفحة الداشبورد وقاعدة المشاريع؛ المتبقي الحالة والاختيارات والفلاتر",
       "progress": 65,
-      "updated_at": "2026-12-06T14:31:32+02:00"
+      "updated_at": "2026-12-06T15:02:21+02:00"
+    },
+    {
+      "id": "channel-analysis",
+      "name": "تحليل القناة",
+      "short": "تحليل القناة",
+      "state": "running",
+      "doing": "بيطلب تحليل شامل لقناة MASTSKILLY من Studio وChatGPT",
+      "progress": 0,
+      "updated_at": "2026-12-06T15:02:21+02:00"
     }
   ]
 }
