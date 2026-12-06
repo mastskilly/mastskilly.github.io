@@ -6,244 +6,395 @@
 <meta name="theme-color" content="#003B19">
 <title>مكتب MASTSKILLY</title>
 <style>
-:root{--grey:#F4F4F4;--light:#00DA6E;--dark:#003B19;--brand:#00B359;--ink:#111111}
+:root{--light:#00DA6E;--dark:#003B19;--brand:#00B359;--ink:#111111}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grey);color:var(--ink);line-height:1.45;direction:rtl;
+html,body{height:100%}
+body{margin:0;background:#EAD8B6;color:var(--ink);direction:rtl;display:flex;flex-direction:column;overflow:hidden;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:12px 12px 26px}
-.hq{background:var(--dark);color:#fff;border-radius:20px;padding:14px 15px 15px}
-.brand{display:flex;align-items:center;gap:10px}
-.mark{width:38px;height:38px;border-radius:12px;background:var(--light);color:var(--dark);font-weight:800;font-size:19px;display:grid;place-items:center;flex:0 0 auto}
-h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.2px}
-.sub{margin:2px 0 0;font-size:11.5px;color:#BFE9CF}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.13);border-radius:999px;padding:5px 10px;font-size:11px}
-.chip b{font-size:13px;font-weight:800}
-.sec{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 8px;font-size:11.5px;color:#5A615A;font-weight:700}
-.floor{display:grid;gap:10px}
-@media(min-width:560px){.floor{grid-template-columns:1fr 1fr}}
-.desk{background:#fff;border:1px solid #E4E7E4;border-radius:18px;overflow:hidden;position:relative}
-.desk.waiting{border:2px solid var(--dark)}
-.desk.done{opacity:.95}
-.ribbon{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;padding:5px 11px}
-.ribbon.run{background:#E6FBEF;color:#00662F}
-.ribbon.sched{background:#E6FBEF;color:#00662F}
-.ribbon.wait{background:var(--dark);color:#fff}
-.ribbon.done{background:#EFEFEF;color:#5A615A}
-.ribbon.queued{background:#F1F2F1;color:#6B726B}
-.scene{display:block;width:100%;height:auto;background:#EEF3EE}
-.info{padding:9px 12px 12px}
-.name{margin:0;font-size:14px;font-weight:800;line-height:1.3}
-.doing{margin:5px 0 9px;font-size:12.5px;color:#3A3A3A}
-.bar{height:7px;background:#EBEEEB;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--light);transition:width .6s ease}
-.desk.waiting .bar i{background:var(--dark)}
-.desk.done .bar i{background:var(--brand)}
-.desk.queued .bar i{background:#B7C0B7}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:10.5px;color:#6B726B}
-.pct{font-weight:800;color:#2B312B;font-size:11px}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--light);display:inline-block;animation:p 1.5s ease-in-out infinite}
-@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
-.caret{animation:blink 1.2s steps(1) infinite}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-footer{margin-top:14px}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:#5A615A}
-.legend span{display:flex;align-items:center;gap:5px}
-.legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
-.l-run{background:var(--light)}.l-wait{background:var(--dark)}.l-done{background:var(--brand)}.l-q{background:#B7C0B7}
-.age{margin:8px 0 0;font-size:10.5px;color:#7A807A}
-.back{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--dark);font-weight:700;text-decoration:none;border-bottom:1px solid var(--brand);padding-bottom:1px}
-.loading{padding:22px;text-align:center;color:#6B726B;font-size:12.5px}
+.top{flex:0 0 auto;background:var(--dark);color:#fff;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:7px;min-width:0}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--light);color:var(--dark);font-weight:800;font-size:15px;display:grid;place-items:center;flex:0 0 auto}
+h1{margin:0;font-size:13px;font-weight:800;white-space:nowrap}
+.top .sub{margin:0;font-size:9.5px;color:#BFE9CF;white-space:nowrap}
+.chips{display:flex;gap:4px;flex:0 0 auto}
+.chip{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 7px;font-size:9px}
+.chip b{font-size:11px;font-weight:800}
+@media(max-width:430px){.top .sub{display:none}.top{padding:6px 9px}h1{font-size:12px}}
+.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+#office{width:100%;height:100%;display:block;touch-action:manipulation}
+.bar{flex:0 0 auto;background:#fff;border-top:1px solid #E6DCCB;padding:5px 11px;font-size:9.5px;color:#5A615A;display:flex;justify-content:space-between;gap:8px}
+.bar b{color:#003B19}
+.sheet{position:fixed;inset-inline:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;
+padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translateY(112%);transition:transform .28s ease;z-index:5}
+.sheet.on{transform:translateY(0)}
+.sheet .x{position:absolute;top:8px;left:10px;border:0;background:#F2F2F2;color:#444;width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1}
+.sheet h2{margin:0;font-size:15px;font-weight:800}
+.sheet .st{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;border-radius:99px;padding:3px 9px;background:#E6FBEF;color:#00662F}
+.sheet .st.wait{background:var(--dark);color:#fff}
+.sheet .st.done,.sheet .st.queued{background:#EFEFEF;color:#5A615A}
+.sheet .doing{margin:9px 0 11px;font-size:12.5px;color:#333;line-height:1.5}
+.sheet .sb{height:7px;background:#EBEEEB;border-radius:99px;overflow:hidden}
+.sheet .sb i{display:block;height:100%;background:var(--light);border-radius:99px;transition:width .5s ease}
+.sheet .sm{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:#6B726B}
+.sheet .sm b{color:#2B312B}
+#office text{font-family:inherit}
+.desk{cursor:pointer}
+.desk .bars,.desk .bang,.desk .clk,.desk .dots,.desk .q,.desk .ping{display:none}
+.desk[data-st="running"] .bars,.desk[data-st="running"] .dots,.desk[data-st="running"] .ping{display:inline}
+.desk[data-st="waiting"] .bang,.desk[data-st="waiting"] .q{display:inline}
+.desk[data-st="scheduled"] .clk{display:inline}
+.desk[data-st="done"] .pill,.desk[data-st="queued"] .pill{opacity:.45}
+.desk[data-st="done"] .scr,.desk[data-st="queued"] .scr{fill:#1C2822}
+.badgeRing{stroke:#00DA6E}
+.desk[data-st="waiting"] .badgeRing{stroke:#003B19}
+.desk[data-st="scheduled"] .badgeRing{stroke:#00B359}
+.desk[data-st="done"] .badgeRing,.desk[data-st="queued"] .badgeRing{stroke:#B9C0C6}
+.bdgTx{fill:#003B19;font-weight:800}
+.desk[data-st="done"] .bdgTx,.desk[data-st="queued"] .bdgTx{fill:#6B726B}
+.agent{transition:transform 1.6s cubic-bezier(.34,.08,.2,1);cursor:pointer}
+.agent .body{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4px)}}
+.agent .p{display:none}
+.bub{display:none}
+.bub[data-on="1"]{display:inline}
+.agent[data-act="sofa"] .p-sofa,.agent[data-act="coffee"] .p-coffee,.agent[data-act="phone"] .p-phone,
+.agent[data-act="meeting"] .p-meeting,.agent[data-act="walk"] .p-walk,.agent[data-act="chair"] .p-chair{display:inline}
+
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.5}100%{transform:scale(2);opacity:0}}
+.steam{animation:steam 3.4s ease-in-out infinite}
+@keyframes steam{0%,100%{opacity:.12;transform:translateY(0)}50%{opacity:.6;transform:translateY(-2.4px)}}
+.tvg{animation:tvg 4s ease-in-out infinite}
+@keyframes tvg{0%,100%{opacity:.15}50%{opacity:.35}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hq">
-    <div class="brand">
-      <div class="mark" aria-hidden="true">M</div>
-      <div>
-        <h1 id="title">مكتب MASTSKILLY</h1>
-        <p class="sub" id="subtitle">مين شغال على إيه دلوقتي</p>
-      </div>
-    </div>
-    <div class="chips" id="chips"></div>
-  </header>
+<header class="top">
+  <div class="brand">
+    <span class="mark">M</span>
+    <div><h1>مكتب MASTSKILLY</h1><p class="sub">مين شغال على إيه دلوقتي</p></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
 
-  <div class="sec"><span>المكاتب</span><span id="count"></span></div>
-  <main class="floor" id="floor"><p class="loading">بفتح المكتب…</p></main>
+<main class="stage">
+<svg id="office" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="مكتب MASTSKILLY">
+  <defs>
+    <pattern id="wood" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#EAD8B6"/>
+      <path d="M0 23.4H24" stroke="#DDC7A0" stroke-width=".9"/>
+      <path d="M12 0V24" stroke="#E2CEA8" stroke-width=".5" opacity=".55"/>
+    </pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9F6FA" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#CFEAF4" stop-opacity=".6"/>
+    </linearGradient>
+  </defs>
 
-  <footer>
-    <div class="legend">
-      <span><i class="l-run"></i>شغال لوحده</span>
-      <span><i class="l-wait"></i>مستني منك</span>
-      <span><i class="l-done"></i>خلص</span>
-      <span><i class="l-q"></i>مستني شغل تاني</span>
-    </div>
-    <p class="age" id="age"></p>
-    <a class="back" href="/">صفحة الفيديوهات</a>
-  </footer>
+  <rect width="390" height="760" fill="url(#wood)"/>
+
+  <!-- windows along the top wall -->
+  <rect x="0" y="0" width="390" height="16" fill="#F7F0E3"/>
+  <g stroke="#FFFFFF" stroke-width="1.2" fill="#E6F4F9">
+    <rect x="14" y="3" width="80" height="10" rx="1.5"/>
+    <rect x="102" y="3" width="80" height="10" rx="1.5"/>
+    <rect x="190" y="3" width="80" height="10" rx="1.5"/>
+    <rect x="278" y="3" width="80" height="10" rx="1.5"/>
+  </g>
+  <g fill="#CFE9C9" opacity=".65">
+    <circle cx="40" cy="7" r="4"/><circle cx="132" cy="6" r="5"/><circle cx="228" cy="7" r="4"/><circle cx="320" cy="6" r="5"/>
+  </g>
+
+  <!-- lounge, top left -->
+  <g id="lounge">
+    <rect x="4" y="22" width="94" height="126" rx="9" fill="#F2E9DA" opacity=".8"/>
+    <rect x="8" y="26" width="86" height="11" rx="5" fill="#A7ADB5"/>
+    <rect x="8" y="34" width="86" height="27" rx="7" fill="#B7BDC4"/>
+    <rect x="14" y="40" width="34" height="16" rx="6" fill="#C6CCD2"/>
+    <rect x="54" y="40" width="34" height="16" rx="6" fill="#C6CCD2"/>
+    <rect x="6" y="92" width="27" height="27" rx="8" fill="#C0C6CD"/>
+    <circle cx="56" cy="104" r="16" fill="#E9DCC4" stroke="#D6C6A9"/>
+    <circle cx="50" cy="100" r="3.6" fill="#FFFFFF" stroke="#D6C6A9"/>
+    <rect x="58" y="103" width="13" height="9" rx="1" fill="#FFFFFF" stroke="#E2D6C0"/>
+  </g>
+
+  <!-- glass meeting room, top right -->
+  <g id="meeting">
+    <rect x="300" y="22" width="88" height="128" rx="6" fill="url(#glass)" stroke="#BFE3EE" stroke-width="2"/>
+    <rect x="302" y="24" width="84" height="124" rx="5" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".7"/>
+    <circle cx="344" cy="86" r="26" fill="#E9DCC4" stroke="#D6C6A9"/>
+    <rect x="336" y="78" width="17" height="11" rx="1.5" fill="#2C2C2C"/>
+    <rect x="338" y="80" width="13" height="7" fill="#00DA6E" opacity=".75"/>
+    <rect x="310" y="68" width="12" height="9" rx="1" fill="#FFFFFF" stroke="#E4DCCB"/>
+    <rect x="364" y="94" width="12" height="9" rx="1" fill="#FFFFFF" stroke="#E4DCCB"/>
+    <rect x="337" y="52" width="14" height="8" rx="3" fill="#C9CFD4"/>
+    <rect x="337" y="112" width="14" height="8" rx="3" fill="#C9CFD4"/>
+    <rect x="307" y="82" width="8" height="14" rx="3" fill="#C9CFD4"/>
+    <rect x="373" y="82" width="8" height="14" rx="3" fill="#C9CFD4"/>
+  </g>
+
+  <!-- kitchen counter, bottom left -->
+  <g id="kitchen">
+    <rect x="2" y="640" width="94" height="7" fill="#D9D9D9"/>
+    <rect x="2" y="645" width="94" height="54" rx="3" fill="#F7F7F7" stroke="#E0E0E0"/>
+    <rect x="2" y="693" width="94" height="6" rx="2" fill="#E8E8E8"/>
+    <rect x="12" y="651" width="24" height="18" rx="3" fill="#2C2C2C"/>
+    <circle cx="24" cy="657" r="2" fill="#00DA6E"/>
+    <rect x="18" y="671" width="11" height="5" rx="1" fill="#FFFFFF" stroke="#DDD"/>
+    <path class="steam" d="M36 650c3-4-3-7 0-11" stroke="#C9E3EE" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="658" r="3.2" fill="#FFFFFF" stroke="#DDD"/>
+    <circle cx="60" cy="658" r="3.2" fill="#FFFFFF" stroke="#DDD"/>
+    <circle cx="70" cy="658" r="3.2" fill="#FFFFFF" stroke="#DDD"/>
+    <circle cx="84" cy="664" r="10" fill="#EFEFEF" stroke="#DDD"/>
+    <circle cx="80" cy="661" r="2.6" fill="#00B359"/>
+    <circle cx="87" cy="660" r="2.6" fill="#F0A03C"/>
+    <circle cx="91" cy="665" r="2.6" fill="#D9534F"/>
+    <circle cx="30" cy="716" r="6" fill="#D5DBE0"/>
+    <circle cx="62" cy="716" r="6" fill="#D5DBE0"/>
+  </g>
+
+  <!-- printer, bottom right -->
+  <g id="printer">
+    <rect x="318" y="664" width="66" height="60" rx="4" fill="#EDEDED" stroke="#DDD"/>
+    <rect x="326" y="672" width="50" height="17" rx="2" fill="#2C2C2C"/>
+    <rect x="326" y="696" width="50" height="10" rx="2" fill="#FFFFFF" stroke="#E5E5E5"/>
+    <circle cx="374" cy="714" r="2.4" fill="#00DA6E"/>
+  </g>
+
+  <!-- break table, bottom middle -->
+  <g id="break">
+    <circle cx="215" cy="700" r="18" fill="#EFE6D6" stroke="#DCCFB6"/>
+    <circle cx="211" cy="695" r="3.4" fill="#FFFFFF" stroke="#DCCFB6"/>
+    <circle cx="196" cy="700" r="5.5" fill="#D5DBE0"/>
+    <circle cx="234" cy="700" r="5.5" fill="#D5DBE0"/>
+  </g>
+
+  <!-- plants -->
+  <g id="plants">
+    <g transform="translate(16,216)"><circle cx="0" cy="-8" r="8" fill="#2F7D4F"/><circle cx="-7" cy="-2" r="7" fill="#3C9A62"/><circle cx="7" cy="-2" r="7" fill="#3C9A62"/><rect x="-6" y="3" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(372,216)"><circle cx="0" cy="-8" r="8" fill="#2F7D4F"/><circle cx="-7" cy="-2" r="7" fill="#3C9A62"/><circle cx="7" cy="-2" r="7" fill="#3C9A62"/><rect x="-6" y="3" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(16,348)"><circle cx="0" cy="-8" r="8" fill="#2F7D4F"/><circle cx="-7" cy="-2" r="7" fill="#3C9A62"/><circle cx="7" cy="-2" r="7" fill="#3C9A62"/><rect x="-6" y="3" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(372,348)"><circle cx="0" cy="-8" r="8" fill="#2F7D4F"/><circle cx="-7" cy="-2" r="7" fill="#3C9A62"/><circle cx="7" cy="-2" r="7" fill="#3C9A62"/><rect x="-6" y="3" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(16,480)"><circle cx="0" cy="-8" r="8" fill="#2F7D4F"/><circle cx="-7" cy="-2" r="7" fill="#3C9A62"/><circle cx="7" cy="-2" r="7" fill="#3C9A62"/><rect x="-6" y="3" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(372,480)"><circle cx="0" cy="-8" r="8" fill="#2F7D4F"/><circle cx="-7" cy="-2" r="7" fill="#3C9A62"/><circle cx="7" cy="-2" r="7" fill="#3C9A62"/><rect x="-6" y="3" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(24,608)"><circle cx="0" cy="-9" r="9" fill="#2F7D4F"/><circle cx="-8" cy="-2" r="7.5" fill="#3C9A62"/><circle cx="8" cy="-2" r="7.5" fill="#3C9A62"/><rect x="-6" y="4" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(150,742)"><circle cx="0" cy="-8" r="8" fill="#2F7D4F"/><circle cx="-7" cy="-2" r="7" fill="#3C9A62"/><circle cx="7" cy="-2" r="7" fill="#3C9A62"/><rect x="-6" y="3" width="12" height="10" rx="2" fill="#C98B5E"/></g>
+    <g transform="translate(300,748)"><circle cx="0" cy="-7" r="7" fill="#2F7D4F"/><circle cx="-6" cy="-2" r="6" fill="#3C9A62"/><circle cx="6" cy="-2" r="6" fill="#3C9A62"/><rect x="-5" y="2" width="10" height="9" rx="2" fill="#C98B5E"/></g>
+  </g>
+
+  <g id="desks"></g>
+  <g id="agents"></g>
+  <g id="bubbles"></g>
+</svg>
+</main>
+
+<div class="bar"><span id="barLeft">…</span><span>دوس على مكتب</span></div>
+
+<div class="sheet" id="sheet">
+  <button class="x" id="close" aria-label="قفل">×</button>
+  <h2 id="sName"></h2>
+  <span class="st" id="sState"></span>
+  <p class="doing" id="sDoing"></p>
+  <div class="sb"><i id="sFill" style="width:0%"></i></div>
+  <div class="sm"><span id="sPct"></span><span id="sUpd"></span></div>
 </div>
 
 <script>
 (function(){
-  var ST={
-    running:{cls:'run',label:'شغال لوحده',accent:'#00DA6E'},
-    scheduled:{cls:'sched',label:'على الميعاد',accent:'#00B359'},
-    waiting:{cls:'wait',label:'مستني منك',accent:'#003B19'},
-    done:{cls:'done',label:'خلص',accent:'#00B359'},
-    queued:{cls:'queued',label:'مستني شغل تاني',accent:'#9AA39A'}
-  };
-  var floorEl=document.getElementById('floor'),
-      chipsEl=document.getElementById('chips'),
-      countEl=document.getElementById('count'),
-      ageEl=document.getElementById('age'),
-      titleEl=document.getElementById('title'),
-      subEl=document.getElementById('subtitle');
-  var data=null;
+var ROWS=[150,282,414,546], MID=195;
+var SLOTS=[[150,ROWS[0]],[247,ROWS[0]],[150,ROWS[1]],[247,ROWS[1]],[150,ROWS[2]],[247,ROWS[2]],[150,ROWS[3]],[247,ROWS[3]]];
+var ZONES={sofa:[50,66],chair:[20,104],coffee:[46,724],phone:[268,700],meeting:[344,86],walk:[168,700]};
+var STL={running:'شغال لوحده',scheduled:'على الميعاد',waiting:'مستني منك',done:'خلص',queued:'مستني شغل تاني'};
+var SHIRTS=['#00B359','#2F7D5A','#4C5B66','#00DA6E','#3C9A62','#6B7A72','#1F7A4D','#5A6B60'];
+var HAIR=['#2A2A2A','#3E2A1E','#1C1C1C','#4A3325','#241A14','#33251C','#2A2A2A','#3E2A1E'];
+var PROPS='<g class="p p-sofa"><rect x="-6" y="4" width="12" height="7" rx="3.5" fill="#2B2B2B"/><circle cx="-2.5" cy="7.5" r="1.3" fill="#00DA6E"/><circle cx="2.5" cy="7.5" r="1.3" fill="#00DA6E"/></g>'
+ +'<g class="p p-coffee"><rect x="4" y="0" width="7" height="7" rx="2" fill="#FFFFFF" stroke="#C9A98A"/></g>'
+ +'<g class="p p-phone"><rect x="5" y="-7" width="4" height="8" rx="1" fill="#2B2B2B"/><path d="M11 -9a6 6 0 0 1 0 8" stroke="#00B359" fill="none" stroke-width="1.2"/></g>'
+ +'<g class="p p-meeting"><rect x="-9" y="6" width="18" height="9" rx="1.5" fill="#2B2B2B"/><rect x="-7" y="8" width="14" height="5" fill="#00DA6E" opacity=".7"/></g>'
+ +'<g class="p p-walk"><path d="M-11 10h5M6 10h5" stroke="#C3AE8B" stroke-width="1.6" stroke-linecap="round"/></g>'
+ +'<g class="p p-chair"><rect x="-6" y="6" width="12" height="8" rx="2" fill="#FFFFFF" stroke="#DCDCDC"/></g>';
 
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var deskLayer=document.getElementById('desks'),
+    agentLayer=document.getElementById('agents'),
+    chipsEl=document.getElementById('chips'),
+    barLeft=document.getElementById('barLeft'),
+    sheet=document.getElementById('sheet'),
+    sName=document.getElementById('sName'),
+    sState=document.getElementById('sState'),
+    sDoing=document.getElementById('sDoing'),
+    sFill=document.getElementById('sFill'),
+    sPct=document.getElementById('sPct'),
+    sUpd=document.getElementById('sUpd');
+var data=null, sel=-1, desks=[], agents=[], bubbles=[];
 
-  function ar(n,one,two,few,many){
-    if(n===1)return one; if(n===2)return two;
-    if(n>=3&&n<=10)return few; return many;
+function ar(n,one,two,few,many){if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return few;return many;}
+function since(iso){
+  var t=new Date(iso).getTime(); if(isNaN(t))return '';
+  var m=Math.floor((Date.now()-t)/60000);
+  if(m<1)return 'دلوقتي';
+  if(m<60)return 'منذ '+ar(m,'دقيقة','دقيقتين',m+' دقايق',m+' دقيقة');
+  var h=Math.floor(m/60);
+  if(h<24)return 'منذ '+ar(h,'ساعة','ساعتين',h+' ساعات',h+' ساعة');
+  var d=Math.floor(h/24);
+  return 'منذ '+ar(d,'يوم','يومين',d+' أيام',d+' يوم');
+}
+function clockT(iso){
+  var d=new Date(iso); if(isNaN(d.getTime()))return '';
+  var h=d.getHours(), mi=d.getMinutes(), ap=h<12?'الصبح':(h<17?'بعد الظهر':'بالليل');
+  var h12=h%12; if(h12===0)h12=12;
+  return h12+':'+(mi<10?'0'+mi:mi)+' '+ap;
+}
+function pct(j){
+  if(typeof j.progress==='number')return Math.max(0,Math.min(100,Math.round(j.progress)));
+  if(j.prev_at&&j.next_at){
+    var a=new Date(j.prev_at).getTime(), b=new Date(j.next_at).getTime(), n=Date.now();
+    if(b>a)return Math.max(0,Math.min(100,Math.round((n-a)/(b-a)*100)));
   }
-  function since(iso){
-    var t=new Date(iso).getTime(); if(isNaN(t))return '';
-    var m=Math.floor((Date.now()-t)/60000);
-    if(m<1)return 'دلوقتي';
-    if(m<60)return 'منذ '+ar(m,'دقيقة','دقيقتين',m+' دقايق',m+' دقيقة');
-    var h=Math.floor(m/60);
-    if(h<24)return 'منذ '+ar(h,'ساعة','ساعتين',h+' ساعات',h+' ساعة');
-    var d=Math.floor(h/24);
-    return 'منذ '+ar(d,'يوم','يومين',d+' أيام',d+' يوم');
-  }
-  function clock(iso){
-    var d=new Date(iso); if(isNaN(d.getTime()))return '';
-    var h=d.getHours(), mi=d.getMinutes(), ap=h<12?'الصبح':(h<17?'بعد الظهر':'بالليل');
-    var h12=h%12; if(h12===0)h12=12;
-    return h12+':'+(mi<10?'0'+mi:mi)+' '+ap;
-  }
-  function pct(j){
-    if(typeof j.progress==='number')return Math.max(0,Math.min(100,Math.round(j.progress)));
-    if(j.prev_at&&j.next_at){
-      var a=new Date(j.prev_at).getTime(), b=new Date(j.next_at).getTime(), n=Date.now();
-      if(b>a)return Math.max(0,Math.min(100,Math.round((n-a)/(b-a)*100)));
-    }
-    return 0;
-  }
+  return 0;
+}
 
-  function screen(state){
-    if(state==='waiting')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#0F2419"/>'+
-      '<text x="120" y="38.5" text-anchor="middle" font-size="12" font-weight="700" fill="#00DA6E">!</text>';
-    if(state==='done')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#2E3B33"/>'+
-      '<path d="M113 34l4.5 4.5L126 30" stroke="#00B359" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-    if(state==='queued')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#26332C"/>'+
-      '<path d="M108 34h4M116 34h4M124 34h4" stroke="#9AA39A" stroke-width="2" stroke-linecap="round"/>';
-    if(state==='scheduled')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#0F2419"/>'+
-      '<circle cx="115" cy="34" r="6" stroke="#00DA6E" stroke-width="1.8" fill="none"/>'+
-      '<path d="M115 30.5v3.5l2.5 1.6" stroke="#00DA6E" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-    return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#0F2419"/>'+
-      '<path d="M104 38v-4M109 38v-7M114 38v-3" stroke="#00DA6E" stroke-width="2" stroke-linecap="round"/>'+
-      '<rect class="caret" x="124" y="30" width="3" height="8" fill="#00DA6E"/>';
+/* one bench row = two desks sharing panels, like the reference office */
+function deskMarkup(i){
+  var s=SLOTS[i], cx=s[0], y=s[1], bx=(cx<200)?(cx-48):(cx+48);
+  return '<g class="desk" data-i="'+i+'" data-st="running">'
+   +'<rect x="98" y="'+(y+3)+'" width="194" height="56" rx="3" fill="#000000" opacity=".05"/>'
+   +'<rect x="96" y="'+(y-9)+'" width="198" height="9" rx="2" fill="#F1F2F2" stroke="#E2E3E3" stroke-width=".6"/>'
+   +'<rect x="96" y="'+(y-9)+'" width="6" height="65" rx="2" fill="#F6F7F7" stroke="#E6E7E7" stroke-width=".6"/>'
+   +'<rect x="288" y="'+(y-9)+'" width="6" height="65" rx="2" fill="#F6F7F7" stroke="#E6E7E7" stroke-width=".6"/>'
+   +'<rect x="'+(MID-2)+'" y="'+(y-9)+'" width="4" height="65" fill="#EFF0F0"/>'
+   +'<rect x="'+(cx-45)+'" y="'+y+'" width="90" height="56" rx="2" fill="#FDFDFD" stroke="#E7E7E7" stroke-width=".8"/>'
+   +'<rect x="'+(cx-32)+'" y="'+(y+12)+'" width="14" height="9" rx="1" fill="#FFFFFF" stroke="#EDEDED"/>'
+   +'<rect x="'+(cx-36)+'" y="'+(y+31)+'" width="7" height="11" rx="1.5" fill="#E6E6E6"/>'
+   +'<rect x="'+(cx-19)+'" y="'+(y+4)+'" width="38" height="20" rx="2" fill="#C9CCCE"/>'
+   +'<rect class="scr" x="'+(cx-17)+'" y="'+(y+6)+'" width="34" height="16" rx="1" fill="#16211C"/>'
+   +'<g class="bars"><path d="M'+(cx-9)+' '+(y+18)+'v-3M'+(cx-4)+' '+(y+18)+'v-6.5M'+(cx+1)+' '+(y+18)+'v-2" stroke="#00DA6E" stroke-width="1.9" stroke-linecap="round"/></g>'
+   +'<text class="bang" x="'+cx+'" y="'+(y+18.5)+'" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00DA6E">!</text>'
+   +'<g class="clk"><circle cx="'+cx+'" cy="'+(y+14)+'" r="4.6" fill="none" stroke="#00DA6E" stroke-width="1.4"/><path d="M'+cx+' '+(y+11.4)+'v2.6l2 1.3" stroke="#00DA6E" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>'
+   +'<rect x="'+(cx-14)+'" y="'+(y+31)+'" width="28" height="9" rx="1.5" fill="#F2F2F2" stroke="#E5E5E5" stroke-width=".7"/>'
+   +'<ellipse cx="'+(cx+18)+'" cy="'+(y+35)+'" rx="2.4" ry="3.4" fill="#EDEDED" stroke="#E0E0E0" stroke-width=".6"/>'
+   +'<g transform="translate('+(cx+34)+','+(y+14)+')"><circle cx="0" cy="-3" r="3.4" fill="#3C9A62"/><circle cx="-3" cy="0" r="3" fill="#2F7D4F"/><circle cx="3" cy="0" r="3" fill="#2F7D4F"/><rect x="-3" y="1" width="6" height="5" rx="1.4" fill="#C98B5E"/></g>'
+   +'<g><path d="M'+cx+' '+(y+64)+'l-11 7M'+cx+' '+(y+64)+'l11 7M'+cx+' '+(y+64)+'l-13-2M'+cx+' '+(y+64)+'l13-2M'+cx+' '+(y+64)+'l0-13" stroke="#9AA1A7" stroke-width="1.4" stroke-linecap="round"/></g>'
+   +'<circle cx="'+cx+'" cy="'+(y+64)+'" r="10" fill="#3A4046"/>'
+   +'<circle cx="'+cx+'" cy="'+(y+64)+'" r="5.4" fill="#4C545B"/>'
+   +'<circle class="ping" cx="'+cx+'" cy="'+(y-40)+'" r="9" fill="#00DA6E" opacity=".45"/>'
+   +'<g class="pill"><rect x="'+(cx-38)+'" y="'+(y-25)+'" width="76" height="15" rx="7.5" fill="#FFFFFF" stroke="#E3E3E3"/>'
+   +'<text class="nm" x="'+cx+'" y="'+(y-14.4)+'" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111"></text></g>'
+   +'<g class="dots"><circle cx="'+bx+'" cy="'+(y-18)+'" r="8" fill="#FFFFFF" stroke="#E3E3E3"/>'
+   +'<circle cx="'+(bx-3.5)+'" cy="'+(y-18)+'" r="1.1" fill="#8A9098"/><circle cx="'+bx+'" cy="'+(y-18)+'" r="1.1" fill="#8A9098"/><circle cx="'+(bx+3.5)+'" cy="'+(y-18)+'" r="1.1" fill="#8A9098"/></g>'
+   +'<g class="q"><circle cx="'+bx+'" cy="'+(y-18)+'" r="8" fill="#FFFFFF" stroke="#003B19" stroke-width="1.1"/>'
+   +'<text x="'+bx+'" y="'+(y-15)+'" text-anchor="middle" font-size="8.4" font-weight="800" fill="#003B19">؟</text></g>'
+   +'<circle class="badgeRing" cx="'+cx+'" cy="'+(y-40)+'" r="9" fill="#FFFFFF" fill-opacity=".95" stroke-width="1.5"/>'
+   +'<text class="bdgTx" x="'+cx+'" y="'+(y-37.6)+'" text-anchor="middle" font-size="6.4">0</text>'
+   +'</g>';
+}
+
+function agentMarkup(i){
+  return '<g class="agent" data-i="'+i+'" data-act="desk" data-idle="0" style="transform:translate(0px,0px)">'
+   +'<g class="body">'
+   +'<ellipse rx="8.8" ry="7" fill="'+SHIRTS[i%SHIRTS.length]+'"/>'
+   +'<circle r="5.8" fill="'+HAIR[i%HAIR.length]+'"/>'
+   +'<path d="M-3.3 4.7a3.3 3.3 0 0 0 6.6 0z" fill="#F0C8A2"/>'
+   +'</g>'
+   +PROPS
+   +'<g class="bub"><rect x="-24" y="-31" width="48" height="13" rx="6.5" fill="#FFFFFF" stroke="#DFDFDF"/>'
+   +'<text class="btx" x="0" y="-21.4" text-anchor="middle" font-size="7.1" font-weight="700" fill="#111"></text></g>'
+   +'</g>';
+}
+
+function buildScene(){
+  var jobs=(data&&data.jobs)||[];
+  var n=Math.min(jobs.length,SLOTS.length), h='', a='';
+  for(var i=0;i<n;i++){ h+=deskMarkup(i); a+=agentMarkup(i); }
+  deskLayer.innerHTML=h;
+  agentLayer.innerHTML=a;
+  var b='';
+  for(var i=0;i<n;i++){ b+='<g class="bub" data-i="'+i+'" data-on="0" style="transform:translate(0px,0px)">'
+    +'<rect x="-24" y="-13" width="48" height="13" rx="6.5" fill="#FFFFFF" stroke="#DFDFDF"/>'
+    +'<text class="btx" x="0" y="-3.6" text-anchor="middle" font-size="7.1" font-weight="700" fill="#111"></text></g>'; }
+  document.getElementById('bubbles').innerHTML=b;
+  bubbles=[].slice.call(document.querySelectorAll('#bubbles .bub'));
+  desks=[].slice.call(deskLayer.querySelectorAll('.desk'));
+  agents=[].slice.call(agentLayer.querySelectorAll('.agent'));
+  desks.forEach(function(d){
+    var j=jobs[+d.dataset.i];
+    d.querySelector('.nm').textContent=(j.short||j.name||'');
+  });
+  jobs.forEach(function(j,i){ apply(j,i,true); });
+}
+
+function apply(j,i,instant){
+  if(!desks[i]||!agents[i])return;
+  var d=desks[i], ag=agents[i], st=j.state||'running';
+  d.setAttribute('data-st',st);
+  d.querySelector('.bdgTx').textContent=pct(j);
+  var idle=(st==='done'||st==='queued');
+  var act='desk', pos=[SLOTS[i][0],SLOTS[i][1]+60];
+  if(idle){ act=j.idle||'sofa'; pos=ZONES[act]||ZONES.sofa; }
+  if(instant){ ag.style.transition='none'; }
+  ag.setAttribute('data-act',act);
+  ag.setAttribute('data-idle',idle?'1':'0');
+  ag.style.transform='translate('+pos[0]+'px,'+pos[1]+'px)';
+  if(bubbles[i]){
+    bubbles[i].style.transform='translate('+pos[0]+'px,'+(pos[1]-20)+'px)';
+    bubbles[i].setAttribute('data-on',idle?'1':'0');
+    bubbles[i].querySelector('.btx').textContent=idle?(j.bubble||''):'';
   }
+  if(instant){ void ag.getBoundingClientRect(); ag.style.transition=''; }
+}
 
-  function avatar(cx,cy,accent){
-    return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="13" ry="8" fill="'+accent+'"/>'+
-      '<circle cx="'+cx+'" cy="'+(cy-11)+'" r="7.5" fill="#F0C8A2"/>'+
-      '<path d="M'+(cx-7.5)+' '+(cy-12)+'a7.5 7.5 0 0 1 15 0z" fill="#2A2A2A"/>';
-  }
+function render(){
+  if(!data)return;
+  var jobs=data.jobs||[];
+  jobs.forEach(function(j,i){ apply(j,i,false); });
+  var running=jobs.filter(function(j){return j.state==='running'||j.state==='scheduled';}).length;
+  var waiting=jobs.filter(function(j){return j.state==='waiting';}).length;
+  var done=jobs.filter(function(j){return j.state==='done';}).length;
+  chipsEl.innerHTML='<span class="chip"><b>'+running+'</b> شغال</span>'
+    +'<span class="chip"><b>'+waiting+'</b> مستني منك</span>'
+    +'<span class="chip"><b>'+done+'</b> خلص</span>';
+  barLeft.innerHTML='بيانات المكتب '+since(data.updated_at);
+  if(sel>=0&&jobs[sel])openSheet(sel,true);
+}
 
-  function scene(j){
-    var st=ST[j.state]||ST.running, a=st.accent;
-    var g='<rect width="240" height="120" fill="#EEF3EE"/>'+
-      '<path d="M0 30H240M0 60H240M0 90H240M60 0V120M120 0V120M180 0V120" stroke="#E2EAE2" stroke-width="1"/>';
-    g+='<rect x="60" y="46" width="120" height="46" rx="8" fill="#C8D3C8"/>'+
-       '<rect x="60" y="41" width="120" height="46" rx="8" fill="#DDE5DD" stroke="#C8D3C8"/>'+
-       '<rect x="96" y="23" width="48" height="24" rx="3" fill="#22302A"/>'+
-       screen(j.state)+
-       '<rect x="100" y="62" width="40" height="13" rx="3" fill="#FFFFFF" stroke="#C8D3C8"/>'+
-       '<path d="M105 66.5h30M105 70.5h30" stroke="#DCE5DC" stroke-width="1.4"/>'+
-       '<circle cx="158" cy="58" r="5" fill="#FFFFFF" stroke="#C8D3C8"/>'+
-       '<path d="M163 56c3 0 3 4 0 4" stroke="#C8D3C8" fill="none"/>'+
-       '<rect x="70" y="59" width="16" height="11" rx="1.5" fill="#FFFFFF" stroke="#DDE5DD" transform="rotate(-8 78 65)"/>';
+function openSheet(i,silent){
+  var j=(data.jobs||[])[i]; if(!j)return;
+  sel=i;
+  sName.textContent=j.name||'';
+  var st=j.state||'running';
+  sState.textContent=STL[st]||'';
+  sState.className='st '+(st==='waiting'?'wait':(st==='done'||st==='queued'?'done':''));
+  sDoing.textContent=j.doing||'';
+  var p=pct(j);
+  sFill.style.width=p+'%';
+  sFill.style.background=(st==='waiting')?'#003B19':(st==='done'?'#00B359':(st==='queued'?'#B7C0B7':'#00DA6E'));
+  sPct.innerHTML='<b>'+p+'%</b>';
+  sUpd.textContent=(st==='scheduled'&&j.next_at)?('اللي جاي '+clockT(j.next_at)):('آخر تحديث '+since(j.updated_at));
+  if(!silent)sheet.classList.add('on');
+}
 
-    if(j.state==='done'){
-      g+='<circle cx="120" cy="97" r="11" fill="#C4CFC4"/><circle cx="120" cy="97" r="6" fill="#B3BEB3"/>'+
-         '<rect x="14" y="86" width="46" height="24" rx="9" fill="#DFE7DF"/>'+
-         '<ellipse cx="37" cy="95" rx="10" ry="7" fill="#00B359"/>'+
-         '<circle cx="37" cy="85" r="7" fill="#F0C8A2"/>'+
-         '<path d="M30 84a7 7 0 0 1 14 0z" fill="#2A2A2A"/>'+
-         '<path d="M50 82h7v5a3.5 3.5 0 0 1-7 0z" fill="#FFFFFF" stroke="#00B359"/>'+
-         '<rect x="64" y="90" width="13" height="8" rx="4" fill="#2A2A2A"/>'+
-         '<circle cx="68" cy="94" r="1.4" fill="#00DA6E"/><circle cx="73" cy="94" r="1.4" fill="#00DA6E"/>';
-    }else if(j.state==='queued'){
-      g+='<circle cx="120" cy="100" r="11" fill="#C4CFC4"/><circle cx="120" cy="100" r="6" fill="#B3BEB3"/>'+
-         '<ellipse cx="205" cy="92" rx="8" ry="11" fill="#AEB8AE"/>'+
-         '<circle cx="205" cy="76" r="7" fill="#F0C8A2"/>'+
-         '<path d="M198 75a7 7 0 0 1 14 0z" fill="#2A2A2A"/>';
-    }else{
-      g+='<circle cx="120" cy="102" r="11" fill="#C4CFC4"/><circle cx="120" cy="102" r="6" fill="#B3BEB3"/>'+
-         avatar(120,94,a);
-      if(j.state==='waiting'){
-        g+='<circle cx="176" cy="30" r="10" fill="#FFFFFF" stroke="#003B19" stroke-width="1.5"/>'+
-           '<text x="176" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#003B19">؟</text>';
-      }
-    }
-    return g;
-  }
+function load(){
+  fetch('jobs.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+    .then(function(d){
+      var first=!data;
+      data=d;
+      if(first)buildScene();
+      render();
+    })
+    .catch(function(){ if(!data)barLeft.textContent='مش قادر أجيب بيانات المكتب دلوقتي.'; });
+}
 
-  function card(j){
-    var st=ST[j.state]||ST.running, p=pct(j), upd;
-    if(j.state==='scheduled'&&j.next_at){
-      upd='اللي جاي: '+clock(j.next_at);
-    }else if(j.state==='done'){
-      upd='خلص '+since(j.updated_at);
-    }else{
-      upd='آخر تحديث '+since(j.updated_at);
-    }
-    var live=(j.state==='running')?'<span class="dot"></span>':'';
-    return '<article class="desk '+esc(j.state)+'">'+
-      '<div class="ribbon '+st.cls+'">'+live+'<span>'+st.label+'</span></div>'+
-      '<svg class="scene" viewBox="0 0 240 120" aria-hidden="true">'+scene(j)+'</svg>'+
-      '<div class="info">'+
-        '<h2 class="name">'+esc(j.name)+'</h2>'+
-        '<p class="doing">'+esc(j.doing)+'</p>'+
-        '<div class="bar"><i style="width:'+p+'%"></i></div>'+
-        '<div class="meta"><span class="pct">'+p+'%</span><span>'+upd+'</span></div>'+
-      '</div></article>';
-  }
+document.addEventListener('pointerdown',function(e){
+  var el=e.target.closest?e.target.closest('[data-i]'):null;
+  if(!el)return;
+  openSheet(+el.dataset.i,false);
+});
+document.getElementById('close').addEventListener('click',function(){sheet.classList.remove('on');sel=-1;});
+sheet.addEventListener('pointerdown',function(e){e.stopPropagation();});
 
-  function render(){
-    if(!data)return;
-    var jobs=(data.jobs||[]).slice();
-    if(data.title)titleEl.textContent=data.title;
-    if(data.subtitle)subEl.textContent=data.subtitle;
-    floorEl.innerHTML=jobs.map(card).join('');
-    var running=jobs.filter(function(j){return j.state==='running'||j.state==='scheduled';}).length;
-    var waiting=jobs.filter(function(j){return j.state==='waiting';}).length;
-    var done=jobs.filter(function(j){return j.state==='done';}).length;
-    chipsEl.innerHTML=
-      '<span class="chip"><span class="dot"></span><b>'+running+'</b> شغال</span>'+
-      '<span class="chip"><b>'+waiting+'</b> مستني قرارك</span>'+
-      '<span class="chip"><b>'+done+'</b> خلص</span>';
-    countEl.textContent=jobs.length+' وظايف';
-    ageEl.textContent=data.updated_at?('بيانات المكتب آخر مرة اتحدثت '+since(data.updated_at)):'';
-  }
-
-  function load(){
-    fetch('jobs.json?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
-      .then(function(d){data=d;render();})
-      .catch(function(){
-        if(!data)floorEl.innerHTML='<p class="loading">مش قادر أجيب بيانات المكتب دلوقتي. اعمل تحديث للصفحة.</p>';
-      });
-  }
-
-  load();
-  setInterval(load,60000);
-  setInterval(render,30000);
+load();
+setInterval(load,45000);
+setInterval(function(){ if(data)render(); },20000);
 })();
 </script>
 </body>
