@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.11">
+<meta name="build" content="2026-12-06.12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -212,7 +212,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.11</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.12</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
@@ -449,6 +449,143 @@ function walkFor(ag){
   clearTimeout(ag._wt);
   ag._wt=setTimeout(function(){ ag.setAttribute('data-walk','0'); },2000);
 }
+/* ---------- idle life: people who are free walk about ---------- */
+var WG=20,WGW=38,WGH=65,wmask=null,wreduced=false;
+try{wreduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+function wbuild(){
+  wmask=new Uint8Array(WGW*WGH);
+  function box(x1,y1,x2,y2){
+    var a=Math.max(0,Math.floor(x1/WG)),b=Math.min(WGW-1,Math.floor(x2/WG));
+    var c=Math.max(0,Math.floor(y1/WG)),d=Math.min(WGH-1,Math.floor(y2/WG));
+    for(var y=c;y<=d;y++)for(var x=a;x<=b;x++)wmask[y*WGW+x]=1;
+  }
+  box(0,0,760,316);
+  box(0,0,26,1300); box(734,0,760,1300); box(0,1280,760,1300);
+  for(var i=0;i<SLOTS.length;i++)box(SLOTS[i][0]-64,SLOTS[i][1]-36,SLOTS[i][0]+64,SLOTS[i][1]+28);
+  box(72,856,282,990);
+  box(414,812,726,864);
+  box(478,898,542,962); box(604,930,668,994);
+  box(352,1262,560,1300);
+}
+function wfree(x,y){
+  var gx=Math.floor(x/WG),gy=Math.floor(y/WG);
+  if(gx<0||gy<0||gx>=WGW||gy>=WGH)return false;
+  return !wmask[gy*WGW+gx];
+}
+function wnear(x,y){
+  if(wfree(x,y))return [x,y];
+  for(var r=WG;r<=140;r+=WG)for(var a=0;a<16;a++){
+    var ang=a*Math.PI/8,nx=x+Math.cos(ang)*r,ny=y+Math.sin(ang)*r;
+    if(wfree(nx,ny))return [nx,ny];
+  }
+  return [x,y];
+}
+function wpath(sx,sy,tx,ty){
+  var s=wnear(sx,sy), t=wnear(tx,ty);
+  var sxi=Math.floor(s[0]/WG), syi=Math.floor(s[1]/WG), txi=Math.floor(t[0]/WG), tyi=Math.floor(t[1]/WG);
+  var sk=syi*WGW+sxi, tk=tyi*WGW+txi;
+  if(sk===tk)return [[tx,ty]];
+  var g={},f={},came={},open=[sk],closed={};
+  g[sk]=0; f[sk]=Math.abs(sxi-txi)+Math.abs(syi-tyi);
+  var found=false, guard=0;
+  while(open.length&&guard++<5000){
+    var bi=0; for(var q=1;q<open.length;q++)if(f[open[q]]<f[open[bi]])bi=q;
+    var cur=open.splice(bi,1)[0];
+    if(cur===tk){found=true;break;}
+    if(closed[cur])continue; closed[cur]=1;
+    var cx=cur%WGW, cy=(cur-cx)/WGW;
+    var dx=[1,-1,0,0], dy=[0,0,1,-1];
+    for(var d=0;d<4;d++){
+      var nx=cx+dx[d], ny=cy+dy[d];
+      if(nx<0||ny<0||nx>=WGW||ny>=WGH)continue;
+      var ni=ny*WGW+nx;
+      if(wmask[ni]||closed[ni])continue;
+      var ng=g[cur]+1;
+      if(g[ni]===undefined||ng<g[ni]){g[ni]=ng;f[ni]=ng+Math.abs(nx-txi)+Math.abs(ny-tyi);came[ni]=cur;open.push(ni);}
+    }
+  }
+  if(!found)return null;
+  var pts=[],c=tk;
+  while(c!==sk&&c!==undefined){var px=c%WGW,py=(c-px)/WGW;pts.push([px*WG+WG/2,py*WG+WG/2]);c=came[c];}
+  pts.reverse(); pts.push([tx,ty]);
+  var o=[pts[0]];
+  for(var k=1;k<pts.length-1;k++){
+    var A=o[o.length-1],B=pts[k],C=pts[k+1];
+    if(Math.abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))>2)o.push(B);
+  }
+  if(pts.length>1)o.push(pts[pts.length-1]);
+  return o;
+}
+function place(ag,p){
+  clearTimeout(ag._wt2); clearTimeout(ag._legT);
+  ag.style.transitionDuration='';
+  ag.setAttribute('data-walk','0');
+  ag.style.transform='translate('+p[0]+'px,'+p[1]+'px)';
+  ag.setAttribute('data-px',p[0]); ag.setAttribute('data-py',p[1]);
+  ag._pos=[p[0],p[1]];
+}
+function walkPath(ag,pts,done){
+  clearTimeout(ag._wt2); clearTimeout(ag._legT);
+  var i=0;
+  function step(){
+    if(i>=pts.length){ag.setAttribute('data-walk','0');if(done)done();return;}
+    var p=pts[i++], cur=ag._pos||p;
+    var dist=Math.sqrt(Math.pow(p[0]-cur[0],2)+Math.pow(p[1]-cur[1],2));
+    var tt=Math.max(.3,Math.min(7,dist/60));
+    ag.style.transitionDuration=tt.toFixed(2)+'s';
+    ag.style.transform='translate('+p[0]+'px,'+p[1]+'px)';
+    ag.setAttribute('data-px',p[0]); ag.setAttribute('data-py',p[1]);
+    ag._pos=[p[0],p[1]];
+    ag.setAttribute('data-walk','1');
+    ag._wt2=setTimeout(step,tt*1000+30);
+  }
+  step();
+}
+var ZN2={desk:'قاعد على مكتبه',games:'بيلعب بلياردو',cafe:'قاعد في الكافيه',green:'قاعد في الحديقة',phone:'واقف على التليفون',meeting:'في قاعة الاجتماعات'};
+var ZBUB={games:'بلياردو',cafe:'قهوة',green:'الحديقة',desk:''};
+function updateBubble(i){
+  var ag=agents[i], j=data&&data.jobs&&data.jobs[i]; if(!ag||!j||!bubbles[i])return;
+  var st=j.state||'running', idle=(st==='done'||st==='queued');
+  var p=ag._pos||[SLOTS[i][0],SLOTS[i][1]+62];
+  bubbles[i].style.transform='translate('+p[0]+'px,'+(p[1]-24)+'px)';
+  bubbles[i].setAttribute('data-on',idle?'1':'0');
+  bubbles[i].querySelector('.btx').textContent=idle?(ZBUB[ag.getAttribute('data-zone')]||j.bubble||''):'';
+}
+function startWander(i){
+  var ag=agents[i]; if(!ag||ag._wander||wreduced)return;
+  ag._wander=1;
+  function tick(){
+    if(!ag._wander)return;
+    wanderStep(i);
+    ag._wanderT=setTimeout(tick,5200+Math.random()*6000);
+  }
+  ag._wanderT=setTimeout(tick,500+Math.random()*2200);
+}
+function stopWander(i){
+  var ag=agents[i]; if(!ag)return;
+  ag._wander=0; clearTimeout(ag._wanderT); clearTimeout(ag._wt2); clearTimeout(ag._legT);
+}
+function wanderStep(i){
+  var ag=agents[i], j=data&&data.jobs&&data.jobs[i]; if(!ag||!j||document.hidden)return;
+  var cur=ag._pos||[SLOTS[i][0],SLOTS[i][1]+62];
+  var home=[SLOTS[i][0],SLOTS[i][1]+62];
+  var opts=[];
+  ['games','cafe','green'].forEach(function(z){
+    (SPOTS[z]||[]).forEach(function(p){opts.push({z:z,p:p});});
+  });
+  opts.push({z:'desk',p:home});
+  var o=opts[Math.floor(Math.random()*opts.length)];
+  var pts=wpath(cur[0],cur[1],o.p[0],o.p[1]);
+  if(!pts)return;
+  ag.setAttribute('data-act','idle');
+  ag.setAttribute('data-zone',o.z);
+  updateBubble(i);
+  walkPath(ag,pts,function(){
+    ag.setAttribute('data-act',o.z);
+    updateBubble(i);
+    if(card.classList.contains('on')&&sel===i)openJobCard(i,true);
+  });
+}
 function apply(j,i,instant){
   if(!desks[i]||!agents[i])return;
   var d=desks[i], ag=agents[i], st=j.state||'running';
@@ -456,31 +593,22 @@ function apply(j,i,instant){
   d.querySelector('.bdgTx').textContent=pct(j);
   var tm=d.querySelector('.tm'); if(tm)tm.textContent=(st==='scheduled'&&j.next_at)?clockT(j.next_at):'';
   var idle=(st==='done'||st==='queued');
-  var act='desk', pos=[SLOTS[i][0],SLOTS[i][1]+62];
+  var home=[SLOTS[i][0],SLOTS[i][1]+62];
   if(idle){
-    var key=ALIAS[j.idle]||ROT[i%ROT.length];
-    act=key;
-    var arr=SPOTS[key]||SPOTS.games, k=0;
-    for(var q=0;q<i;q++){
-      var jq=(data&&data.jobs&&data.jobs[q]);
-      if(jq&&(jq.state==='done'||jq.state==='queued')){
-        if((ALIAS[jq.idle]||ROT[q%ROT.length])===key)k++;
-      }
+    if(instant){ stopWander(i); place(ag,home); ag.setAttribute('data-zone','desk'); ag.setAttribute('data-act','desk'); }
+    startWander(i);
+  }else{
+    stopWander(i);
+    var cur=ag._pos||home;
+    if(instant){ ag.setAttribute('data-zone','desk'); ag.setAttribute('data-act','desk'); place(ag,home); }
+    else if(ag.getAttribute('data-zone')!=='desk'){
+      ag.setAttribute('data-zone','desk'); ag.setAttribute('data-act','desk');
+      var dist=Math.abs(cur[0]-home[0])+Math.abs(cur[1]-home[1]);
+      var pts=dist<8?[[home[0],home[1]]]:wpath(cur[0],cur[1],home[0],home[1]);
+      if(pts)walkPath(ag,pts,function(){updateBubble(i);}); else place(ag,home);
     }
-    pos=arr[k%arr.length];
   }
-  var moved=(ag.getAttribute('data-act')!==act)||(ag.getAttribute('data-px')!==String(pos[0]))||(ag.getAttribute('data-py')!==String(pos[1]));
-  ag.setAttribute('data-act',act);
-  ag.setAttribute('data-px',pos[0]); ag.setAttribute('data-py',pos[1]);
-  if(instant){ ag.style.transition='none'; }
-  ag.style.transform='translate('+pos[0]+'px,'+pos[1]+'px)';
-  if(instant){ void ag.getBoundingClientRect(); ag.style.transition=''; }
-  else if(moved){ walkFor(ag); }
-  if(bubbles[i]){
-    bubbles[i].style.transform='translate('+pos[0]+'px,'+(pos[1]-22)+'px)';
-    bubbles[i].setAttribute('data-on',idle?'1':'0');
-    bubbles[i].querySelector('.btx').textContent=idle?(j.bubble||''):'';
-  }
+  updateBubble(i);
 }
 function render(){
   if(!data)return;
@@ -527,8 +655,9 @@ function openJobCard(i,silent){
   var st=j.state||'running';
   cRole.className='role'+(st==='waiting'?'':'')+((st==='done'||st==='queued')?' free':'');
   cRole.textContent=STL[st]||'';
+  var znow=(agents[i]&&agents[i].getAttribute('data-zone'))||'';
   cWork.textContent=(st==='done'||st==='queued')
-    ? ('فاضي دلوقتي، '+(ZN[ALIAS[j.idle]||ROT[i%ROT.length]]||'في الاستراحة')+'. جاهز لأول شغلانة جديدة.')
+    ? ('فاضي دلوقتي، '+(ZN2[znow]||ZN[ALIAS[j.idle]||ROT[i%ROT.length]]||'في الاستراحة')+'. جاهز لأول شغلانة جديدة.')
     : (j.doing||'');
   if(!silent)card.classList.add('on');
 }
@@ -698,6 +827,7 @@ document.getElementById('floorBtn').addEventListener('click',function(){
 });
 
 /* ---------- start ---------- */
+wbuild();
 buildBuilding();
 fit();
 var SKIP_ENTRY=false;
@@ -705,7 +835,7 @@ if(SKIP_ENTRY||enteredBefore())entry.classList.add('off');
 applyTime();
 setInterval(applyTime,20000);
 setInterval(function(){var t=cairo();clockEl.textContent=((t.h%12)||12)+':'+two(t.m)+(t.h<12?' ص':' م');},1000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)applyTime();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){applyTime();for(var i=0;i<agents.length;i++)if(!agents[i]._wander)apply(data.jobs[i],i,false);}else{for(var k=0;k<agents.length;k++){clearTimeout(agents[k]._wanderT);clearTimeout(agents[k]._wt2);}}});
 load();
 setInterval(load,45000);
 setInterval(function(){if(data)render();},20000);
