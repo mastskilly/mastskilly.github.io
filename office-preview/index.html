@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.16p">
+<meta name="build" content="2026-12-06.17p">
 <title>معاينة مكتب MASTSKILLY</title>
 <style>
 :root{--light:#00DA6E;--dark:#003B19;--brand:#00B359}
@@ -55,12 +55,12 @@ box-shadow:0 -8px 26px rgba(0,0,0,.3);transform:translateY(115%);transition:tran
 .pcard .av img{width:100%;height:100%;object-fit:cover}
 .pcard h2{margin:2px 0 0;font-size:15px;font-weight:800}
 .pcard .who{display:block;font-size:10.5px;color:#6A716A;font-weight:600;margin-top:3px}
-.pcard p{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:#333}
+.pcard p{margin:9px 0 0;padding-top:8px;border-top:1px solid #ECECEC;font-size:11px;font-weight:600;line-height:1.45;color:#6A716A}
 .pcard .x{position:absolute;top:8px;left:10px;border:0;background:#F2F2F2;color:#444;width:26px;height:26px;border-radius:50%;font-size:15px}
 </style>
 </head>
 <body>
-<div class="top"><span class="mk">M</span><b>معاينة المكتب</b><span class="cl"><span id="clock">--:--</span> · <b class="bd" dir="ltr">2026-12-06.16p</b></span></div>
+<div class="top"><span class="mk">M</span><b>معاينة المكتب</b><span class="cl"><span id="clock">--:--</span> · <b class="bd" dir="ltr">2026-12-06.17p</b></span></div>
 
 <div class="frame" id="frame">
   <img class="bg" id="bg" alt=""><div class="pan" id="pan"><img id="shot" alt=""><div class="sunlight" id="sunlight"><i></i><u></u><b></b><b></b></div><button class="hs" id="hs"></button></div>
@@ -166,8 +166,9 @@ function openCard(name){
   $('pav').innerHTML=f?'<img src="'+f+'.jpg" alt="">':name.slice(0,1);
   $('pname').textContent=name;
   $('pwho').textContent=(TITLE[name]||'');
-  $('pwork').textContent='';
-  $('pwork').style.display='none';
+  var live=j&&j.state&&j.state!=='done'&&j.state!=='queued';
+  $('pwork').textContent=live?('شغال على '+(j.name||j.short||'')+' · '+(typeof j.progress==='number'?Math.round(j.progress):0)+'%'):'لا يعمل';
+  $('pwork').style.display='block';
   $('pcard').classList.add('on');
 }
 $('px').addEventListener('click',function(){ $('pcard').classList.remove('on'); });
