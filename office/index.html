@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003B19">
+<title>مكتب MASTSKILLY</title>
+<style>
+:root{--grey:#F4F4F4;--light:#00DA6E;--dark:#003B19;--brand:#00B359;--ink:#111111}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grey);color:var(--ink);line-height:1.45;direction:rtl;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 26px}
+.hq{background:var(--dark);color:#fff;border-radius:20px;padding:14px 15px 15px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--light);color:var(--dark);font-weight:800;font-size:19px;display:grid;place-items:center;flex:0 0 auto}
+h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.2px}
+.sub{margin:2px 0 0;font-size:11.5px;color:#BFE9CF}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.13);border-radius:999px;padding:5px 10px;font-size:11px}
+.chip b{font-size:13px;font-weight:800}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 8px;font-size:11.5px;color:#5A615A;font-weight:700}
+.floor{display:grid;gap:10px}
+@media(min-width:560px){.floor{grid-template-columns:1fr 1fr}}
+.desk{background:#fff;border:1px solid #E4E7E4;border-radius:18px;overflow:hidden;position:relative}
+.desk.waiting{border:2px solid var(--dark)}
+.desk.done{opacity:.95}
+.ribbon{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;padding:5px 11px}
+.ribbon.run{background:#E6FBEF;color:#00662F}
+.ribbon.sched{background:#E6FBEF;color:#00662F}
+.ribbon.wait{background:var(--dark);color:#fff}
+.ribbon.done{background:#EFEFEF;color:#5A615A}
+.ribbon.queued{background:#F1F2F1;color:#6B726B}
+.scene{display:block;width:100%;height:auto;background:#EEF3EE}
+.info{padding:9px 12px 12px}
+.name{margin:0;font-size:14px;font-weight:800;line-height:1.3}
+.doing{margin:5px 0 9px;font-size:12.5px;color:#3A3A3A}
+.bar{height:7px;background:#EBEEEB;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--light);transition:width .6s ease}
+.desk.waiting .bar i{background:var(--dark)}
+.desk.done .bar i{background:var(--brand)}
+.desk.queued .bar i{background:#B7C0B7}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:10.5px;color:#6B726B}
+.pct{font-weight:800;color:#2B312B;font-size:11px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--light);display:inline-block;animation:p 1.5s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.caret{animation:blink 1.2s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+footer{margin-top:14px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:#5A615A}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.l-run{background:var(--light)}.l-wait{background:var(--dark)}.l-done{background:var(--brand)}.l-q{background:#B7C0B7}
+.age{margin:8px 0 0;font-size:10.5px;color:#7A807A}
+.back{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--dark);font-weight:700;text-decoration:none;border-bottom:1px solid var(--brand);padding-bottom:1px}
+.loading{padding:22px;text-align:center;color:#6B726B;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hq">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">M</div>
+      <div>
+        <h1 id="title">مكتب MASTSKILLY</h1>
+        <p class="sub" id="subtitle">مين شغال على إيه دلوقتي</p>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <div class="sec"><span>المكاتب</span><span id="count"></span></div>
+  <main class="floor" id="floor"><p class="loading">بفتح المكتب…</p></main>
+
+  <footer>
+    <div class="legend">
+      <span><i class="l-run"></i>شغال لوحده</span>
+      <span><i class="l-wait"></i>مستني منك</span>
+      <span><i class="l-done"></i>خلص</span>
+      <span><i class="l-q"></i>مستني شغل تاني</span>
+    </div>
+    <p class="age" id="age"></p>
+    <a class="back" href="/">صفحة الفيديوهات</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ST={
+    running:{cls:'run',label:'شغال لوحده',accent:'#00DA6E'},
+    scheduled:{cls:'sched',label:'على الميعاد',accent:'#00B359'},
+    waiting:{cls:'wait',label:'مستني منك',accent:'#003B19'},
+    done:{cls:'done',label:'خلص',accent:'#00B359'},
+    queued:{cls:'queued',label:'مستني شغل تاني',accent:'#9AA39A'}
+  };
+  var floorEl=document.getElementById('floor'),
+      chipsEl=document.getElementById('chips'),
+      countEl=document.getElementById('count'),
+      ageEl=document.getElementById('age'),
+      titleEl=document.getElementById('title'),
+      subEl=document.getElementById('subtitle');
+  var data=null;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  function ar(n,one,two,few,many){
+    if(n===1)return one; if(n===2)return two;
+    if(n>=3&&n<=10)return few; return many;
+  }
+  function since(iso){
+    var t=new Date(iso).getTime(); if(isNaN(t))return '';
+    var m=Math.floor((Date.now()-t)/60000);
+    if(m<1)return 'دلوقتي';
+    if(m<60)return 'منذ '+ar(m,'دقيقة','دقيقتين',m+' دقايق',m+' دقيقة');
+    var h=Math.floor(m/60);
+    if(h<24)return 'منذ '+ar(h,'ساعة','ساعتين',h+' ساعات',h+' ساعة');
+    var d=Math.floor(h/24);
+    return 'منذ '+ar(d,'يوم','يومين',d+' أيام',d+' يوم');
+  }
+  function clock(iso){
+    var d=new Date(iso); if(isNaN(d.getTime()))return '';
+    var h=d.getHours(), mi=d.getMinutes(), ap=h<12?'الصبح':(h<17?'بعد الظهر':'بالليل');
+    var h12=h%12; if(h12===0)h12=12;
+    return h12+':'+(mi<10?'0'+mi:mi)+' '+ap;
+  }
+  function pct(j){
+    if(typeof j.progress==='number')return Math.max(0,Math.min(100,Math.round(j.progress)));
+    if(j.prev_at&&j.next_at){
+      var a=new Date(j.prev_at).getTime(), b=new Date(j.next_at).getTime(), n=Date.now();
+      if(b>a)return Math.max(0,Math.min(100,Math.round((n-a)/(b-a)*100)));
+    }
+    return 0;
+  }
+
+  function screen(state){
+    if(state==='waiting')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#0F2419"/>'+
+      '<text x="120" y="38.5" text-anchor="middle" font-size="12" font-weight="700" fill="#00DA6E">!</text>';
+    if(state==='done')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#2E3B33"/>'+
+      '<path d="M113 34l4.5 4.5L126 30" stroke="#00B359" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    if(state==='queued')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#26332C"/>'+
+      '<path d="M108 34h4M116 34h4M124 34h4" stroke="#9AA39A" stroke-width="2" stroke-linecap="round"/>';
+    if(state==='scheduled')return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#0F2419"/>'+
+      '<circle cx="115" cy="34" r="6" stroke="#00DA6E" stroke-width="1.8" fill="none"/>'+
+      '<path d="M115 30.5v3.5l2.5 1.6" stroke="#00DA6E" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    return '<rect x="99" y="26" width="42" height="16" rx="2" fill="#0F2419"/>'+
+      '<path d="M104 38v-4M109 38v-7M114 38v-3" stroke="#00DA6E" stroke-width="2" stroke-linecap="round"/>'+
+      '<rect class="caret" x="124" y="30" width="3" height="8" fill="#00DA6E"/>';
+  }
+
+  function avatar(cx,cy,accent){
+    return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="13" ry="8" fill="'+accent+'"/>'+
+      '<circle cx="'+cx+'" cy="'+(cy-11)+'" r="7.5" fill="#F0C8A2"/>'+
+      '<path d="M'+(cx-7.5)+' '+(cy-12)+'a7.5 7.5 0 0 1 15 0z" fill="#2A2A2A"/>';
+  }
+
+  function scene(j){
+    var st=ST[j.state]||ST.running, a=st.accent;
+    var g='<rect width="240" height="120" fill="#EEF3EE"/>'+
+      '<path d="M0 30H240M0 60H240M0 90H240M60 0V120M120 0V120M180 0V120" stroke="#E2EAE2" stroke-width="1"/>';
+    g+='<rect x="60" y="46" width="120" height="46" rx="8" fill="#C8D3C8"/>'+
+       '<rect x="60" y="41" width="120" height="46" rx="8" fill="#DDE5DD" stroke="#C8D3C8"/>'+
+       '<rect x="96" y="23" width="48" height="24" rx="3" fill="#22302A"/>'+
+       screen(j.state)+
+       '<rect x="100" y="62" width="40" height="13" rx="3" fill="#FFFFFF" stroke="#C8D3C8"/>'+
+       '<path d="M105 66.5h30M105 70.5h30" stroke="#DCE5DC" stroke-width="1.4"/>'+
+       '<circle cx="158" cy="58" r="5" fill="#FFFFFF" stroke="#C8D3C8"/>'+
+       '<path d="M163 56c3 0 3 4 0 4" stroke="#C8D3C8" fill="none"/>'+
+       '<rect x="70" y="59" width="16" height="11" rx="1.5" fill="#FFFFFF" stroke="#DDE5DD" transform="rotate(-8 78 65)"/>';
+
+    if(j.state==='done'){
+      g+='<circle cx="120" cy="97" r="11" fill="#C4CFC4"/><circle cx="120" cy="97" r="6" fill="#B3BEB3"/>'+
+         '<rect x="14" y="86" width="46" height="24" rx="9" fill="#DFE7DF"/>'+
+         '<ellipse cx="37" cy="95" rx="10" ry="7" fill="#00B359"/>'+
+         '<circle cx="37" cy="85" r="7" fill="#F0C8A2"/>'+
+         '<path d="M30 84a7 7 0 0 1 14 0z" fill="#2A2A2A"/>'+
+         '<path d="M50 82h7v5a3.5 3.5 0 0 1-7 0z" fill="#FFFFFF" stroke="#00B359"/>'+
+         '<rect x="64" y="90" width="13" height="8" rx="4" fill="#2A2A2A"/>'+
+         '<circle cx="68" cy="94" r="1.4" fill="#00DA6E"/><circle cx="73" cy="94" r="1.4" fill="#00DA6E"/>';
+    }else if(j.state==='queued'){
+      g+='<circle cx="120" cy="100" r="11" fill="#C4CFC4"/><circle cx="120" cy="100" r="6" fill="#B3BEB3"/>'+
+         '<ellipse cx="205" cy="92" rx="8" ry="11" fill="#AEB8AE"/>'+
+         '<circle cx="205" cy="76" r="7" fill="#F0C8A2"/>'+
+         '<path d="M198 75a7 7 0 0 1 14 0z" fill="#2A2A2A"/>';
+    }else{
+      g+='<circle cx="120" cy="102" r="11" fill="#C4CFC4"/><circle cx="120" cy="102" r="6" fill="#B3BEB3"/>'+
+         avatar(120,94,a);
+      if(j.state==='waiting'){
+        g+='<circle cx="176" cy="30" r="10" fill="#FFFFFF" stroke="#003B19" stroke-width="1.5"/>'+
+           '<text x="176" y="34.5" text-anchor="middle" font-size="12" font-weight="800" fill="#003B19">!</text>';
+      }
+    }
+    return g;
+  }
+
+  function card(j){
+    var st=ST[j.state]||ST.running, p=pct(j), upd;
+    if(j.state==='scheduled'&&j.next_at){
+      upd='اللي جاي: '+clock(j.next_at);
+    }else if(j.state==='done'){
+      upd='خلص '+since(j.updated_at);
+    }else{
+      upd='آخر تحديث '+since(j.updated_at);
+    }
+    var live=(j.state==='running')?'<span class="dot"></span>':'';
+    return '<article class="desk '+esc(j.state)+'">'+
+      '<div class="ribbon '+st.cls+'">'+live+'<span>'+st.label+'</span></div>'+
+      '<svg class="scene" viewBox="0 0 240 120" aria-hidden="true">'+scene(j)+'</svg>'+
+      '<div class="info">'+
+        '<h2 class="name">'+esc(j.name)+'</h2>'+
+        '<p class="doing">'+esc(j.doing)+'</p>'+
+        '<div class="bar"><i style="width:'+p+'%"></i></div>'+
+        '<div class="meta"><span class="pct">'+p+'%</span><span>'+upd+'</span></div>'+
+      '</div></article>';
+  }
+
+  function render(){
+    if(!data)return;
+    var jobs=(data.jobs||[]).slice();
+    if(data.title)titleEl.textContent=data.title;
+    if(data.subtitle)subEl.textContent=data.subtitle;
+    floorEl.innerHTML=jobs.map(card).join('');
+    var running=jobs.filter(function(j){return j.state==='running'||j.state==='scheduled';}).length;
+    var waiting=jobs.filter(function(j){return j.state==='waiting';}).length;
+    var done=jobs.filter(function(j){return j.state==='done';}).length;
+    chipsEl.innerHTML=
+      '<span class="chip"><span class="dot"></span><b>'+running+'</b> شغال</span>'+
+      '<span class="chip"><b>'+waiting+'</b> مستني قرارك</span>'+
+      '<span class="chip"><b>'+done+'</b> خلص</span>';
+    countEl.textContent=jobs.length+' وظايف';
+    ageEl.textContent=data.updated_at?('بيانات المكتب آخر مرة اتحدثت '+since(data.updated_at)):'';
+  }
+
+  function load(){
+    fetch('jobs.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+      .then(function(d){data=d;render();})
+      .catch(function(){
+        if(!data)floorEl.innerHTML='<p class="loading">مش قادر أجيب بيانات المكتب دلوقتي. اعمل تحديث للصفحة.</p>';
+      });
+  }
+
+  load();
+  setInterval(load,60000);
+  setInterval(render,30000);
+})();
+</script>
+</body>
+</html>
