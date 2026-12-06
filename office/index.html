@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003B19">
-<meta name="build" content="2026-12-06.13">
+<meta name="build" content="2026-12-06.14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -54,6 +54,11 @@ h1{margin:0;font-size:13.5px;font-weight:800;white-space:nowrap}
 .desk[data-st="waiting"] .badgeRing{stroke:#003B19}
 .desk[data-st="scheduled"] .badgeRing{stroke:#00B359}
 .desk[data-st="done"] .badgeRing,.desk[data-st="queued"] .badgeRing{stroke:#B9C0C6}
+.desk[data-st="free"] .nm-plate{opacity:.9}
+.desk[data-st="free"] .screen{fill:#26302B}
+.desk[data-st="free"] .glow,.desk[data-st="free"] .typ{opacity:0;display:none}
+.desk[data-st="free"] .badgeRing{stroke:#B9C0C6}
+.desk[data-st="free"] .mk{display:none!important}
 .bdgTx{fill:#003B19;font-weight:800}
 .desk[data-st="done"] .bdgTx,.desk[data-st="queued"] .bdgTx{fill:#6B726B}
 .agent{transition:transform 2s cubic-bezier(.45,.05,.25,1)}
@@ -67,6 +72,8 @@ h1{margin:0;font-size:13.5px;font-weight:800;white-space:nowrap}
 .agent[data-act="meeting"] .p-meeting,.agent[data-act="chair"] .p-chair{display:inline}
 .bub{display:none}
 .bub[data-on="1"]{display:inline}
+.idc{transition:opacity .22s ease}
+.agent[data-act="desk"] .idc{opacity:0}
 .typ{transform-box:fill-box;transform-origin:center;animation:typ .34s steps(2,end) infinite}
 @keyframes typ{0%{transform:translateY(0)}100%{transform:translateY(-1px)}}
 .glow{animation:glow 3.6s ease-in-out infinite}
@@ -152,11 +159,16 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <stop offset="0" stop-color="#FFE9B8" stop-opacity=".46"/><stop offset=".55" stop-color="#FFE9B8" stop-opacity=".13"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/>
  </radialGradient>
  <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
-  <stop offset="0" stop-color="#FFF4D2" stop-opacity=".9"/><stop offset=".5" stop-color="#FFE7A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/>
+  <stop offset="0" stop-color="#FFF6DA" stop-opacity=".95"/><stop offset=".35" stop-color="#FFE7A8" stop-opacity=".5"/><stop offset="1" stop-color="#FFD98C" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="patchGrad" cx=".5" cy=".30" r=".60">
+  <stop id="pg1" offset="0" stop-color="#FFCE86" stop-opacity=".78"/>
+  <stop id="pg2" offset=".42" stop-color="#FFCE86" stop-opacity=".34"/>
+  <stop id="pg3" offset="1" stop-color="#FFCE86" stop-opacity="0"/>
  </radialGradient>
  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
  <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.3"/></filter>
-</defs>
+<clipPath id="bclip" clipPathUnits="userSpaceOnUse"><circle cx="0" cy="0" r="11"/></clipPath></defs>
 <rect width="760" height="1300" fill="url(#wood)"/>
 <g stroke="#A87C46" stroke-width="1" opacity=".34">
 <path d="M0 20H760M0 40H760M0 60H760M0 80H760M0 100H760M0 120H760M0 140H760M0 160H760M0 180H760M0 200H760M0 220H760M0 240H760M0 260H760M0 280H760M0 300H760M0 320H760M0 340H760M0 360H760M0 380H760M0 400H760M0 420H760M0 440H760M0 460H760M0 480H760M0 500H760M0 520H760M0 540H760M0 560H760M0 580H760M0 600H760M0 620H760M0 640H760M0 660H760M0 680H760M0 700H760M0 720H760M0 740H760M0 760H760M0 780H760M0 800H760M0 820H760M0 840H760M0 860H760M0 880H760M0 900H760M0 920H760M0 940H760M0 960H760M0 980H760M0 1000H760M0 1020H760M0 1040H760M0 1060H760M0 1080H760M0 1100H760M0 1120H760M0 1140H760M0 1160H760M0 1180H760M0 1200H760M0 1220H760M0 1240H760M0 1260H760M0 1280H760"/>
@@ -170,7 +182,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 <rect width="760" height="34" fill="#F2EFE7"/>
 <rect y="0" width="760" height="30" fill="url(#sky)"/>
 <rect id="skyRect" y="0" width="760" height="30" fill="url(#sky)"/>
-<g id="sunLayer"><circle id="sunGlow" cx="600" cy="16" r="46" fill="url(#sunGlow)" opacity="0"/><circle id="sunDisc" cx="600" cy="16" r="9" fill="#FFF3C4" opacity="0"/><circle id="moonDisc" cx="600" cy="14" r="6" fill="#E9F0F6" opacity="0"/></g>
+<g id="sunLayer"><ellipse id="sunWash" cx="600" cy="30" rx="250" ry="120" fill="url(#sunGlow)" opacity="0"/><circle id="sunGlow" cx="600" cy="15" r="110" fill="url(#sunGlow)" opacity="0"/><circle id="sunDisc" cx="600" cy="15" r="15" fill="#FFF6CE" stroke="#FFE49B" stroke-width="2" opacity="0"/><circle id="moonDisc" cx="600" cy="14" r="6" fill="#E9F0F6" opacity="0"/></g>
 <g fill="#CFE9D0" opacity=".5"><circle cx="70" cy="14" r="7"/><circle cx="96" cy="10" r="5"/><circle cx="250" cy="15" r="6"/><circle cx="420" cy="11" r="7"/><circle cx="640" cy="14" r="6"/></g>
 <g stroke="#FFFFFF" stroke-width="4" opacity=".9">
 <path d="M150 0v30M300 0v30M450 0v30M600 0v30M0 0v30M760 0v30"/>
@@ -178,12 +190,14 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 <rect y="28" width="760" height="6" fill="#E4DFD2"/><rect y="0" width="760" height="3" fill="#E9E4D6"/>
 </g>
 <g id="officeOwner"><rect x="20" y="44" width="266" height="256" rx="5" fill="#E7D3AC" opacity=".8"/><rect x="20" y="44" width="266" height="256" rx="5" fill="none" stroke="#C9B990" stroke-width="1.4"/><rect x="38" y="150" width="230" height="132" rx="10" fill="#DDE3D2" opacity=".72"/><rect x="52" y="78" width="176" height="62" rx="5" fill="#5A3A12" opacity=".2" filter="url(#soft)"/><rect x="54" y="80" width="172" height="58" rx="4" fill="url(#deskTop)" stroke="#CFCFC7" stroke-width="1"/><rect x="54" y="133" width="172" height="5" rx="2.5" fill="#E4E4DE"/><rect x="100" y="90" width="76" height="32" rx="3" fill="#343A40"/><rect x="104" y="94" width="68" height="24" rx="1.5" fill="#1C2732"/><rect x="104" y="94" width="68" height="24" rx="1.5" fill="#9BEBC2" opacity=".13"/><rect x="134" y="122" width="8" height="6" fill="#C9CCCE"/><ellipse cx="138" cy="130" rx="12" ry="3" fill="#DDE0E3"/><rect x="112" y="132" width="50" height="8" rx="1.6" fill="#F1F1EE" stroke="#E1E1DB" stroke-width=".6"/><rect x="62" y="86" width="22" height="15" rx="1.4" fill="#FFFFFF" stroke="#E7E7E1" stroke-width=".6" transform="rotate(-6 73 93)"/><circle cx="206" cy="90" r="5" fill="#FFFFFF" stroke="#DEDED8" stroke-width=".8"/><ellipse cx="140" cy="170" rx="26" ry="11" fill="#5A3A12" opacity=".16" filter="url(#soft2)"/><circle cx="140" cy="156" r="15" fill="#33383D"/><circle cx="140" cy="156" r="7.5" fill="#454B51"/><g class="swivel"><rect x="119" y="142" width="42" height="26" rx="7" fill="#2E3237"/><rect x="117" y="161" width="46" height="11" rx="5.5" fill="#23272B"/></g><g id="ownerPerson"></g><rect x="236" y="96" width="30" height="52" rx="3" fill="#B9A98F" stroke="#A08F76" stroke-width=".9"/><g><rect x="240" y="101" width="22" height="6" rx="1.2" fill="#D9563F"/><rect x="240" y="111" width="22" height="6" rx="1.2" fill="#3A6FB0"/><rect x="240" y="121" width="22" height="6" rx="1.2" fill="#E8B33C"/><rect x="240" y="131" width="22" height="6" rx="1.2" fill="#3C6E52"/></g><g><rect x="228" y="46" width="46" height="46" rx="8" fill="#FFFFFF" stroke="#00B359" stroke-width="2"/><image href="people/owner.jpg" x="231" y="49" width="40" height="40" clip-path="inset(0 round 6)"/></g><g transform="translate(258,250) scale(1.1)"><ellipse cx="0" cy="11" rx="12" ry="6" fill="#5A3A12" opacity=".18" filter="url(#soft2)"/><rect x="-9" y="2" width="18" height="13" rx="3" fill="#C98B5E"/><rect x="-10" y="1" width="20" height="4" rx="2" fill="#D89A6C"/><g class="sway"><ellipse cx="-6" cy="-5" rx="8" ry="4.2" fill="#2E7D4F" transform="rotate(-26 -6 -5)"/><ellipse cx="6" cy="-5" rx="8" ry="4.2" fill="#3E9A63" transform="rotate(24 6 -5)"/><ellipse cx="0" cy="-10" rx="7.4" ry="4" fill="#57B27A"/></g></g><g fill="url(#glass)" stroke="#A9BCC2" stroke-width="3"><rect x="282" y="44" width="6" height="256"/><rect x="20" y="296" width="180" height="6"/><rect x="232" y="296" width="56" height="6"/></g><path d="M200 299a30 30 0 0 1 30-6" fill="none" stroke="#A9BCC2" stroke-width="1.4" opacity=".6"/><g><rect x="186" y="272" width="86" height="24" rx="4" fill="#003B19" stroke="#00B359" stroke-width="1.2"/><text x="229" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#00DA6E">مصطفى</text></g></g>
-<g id="officeCeo"><rect x="300" y="44" width="266" height="256" rx="5" fill="#E7D3AC" opacity=".8"/><rect x="300" y="44" width="266" height="256" rx="5" fill="none" stroke="#C9B990" stroke-width="1.4"/><rect x="318" y="150" width="230" height="132" rx="10" fill="#DDE3D2" opacity=".72"/><rect x="336" y="78" width="176" height="62" rx="5" fill="#5A3A12" opacity=".2" filter="url(#soft)"/><rect x="338" y="80" width="172" height="58" rx="4" fill="url(#deskTop)" stroke="#CFCFC7" stroke-width="1"/><rect x="338" y="133" width="172" height="5" rx="2.5" fill="#E4E4DE"/><rect x="360" y="88" width="86" height="38" rx="3" fill="#343A40"/><rect x="364" y="92" width="78" height="30" rx="1.5" fill="#10231B"/><g opacity=".85"><circle cx="372" cy="99" r="2" fill="#00DA6E"/><circle cx="383" cy="99" r="2" fill="#00DA6E"/><circle cx="394" cy="99" r="2" fill="#00DA6E"/><circle cx="405" cy="99" r="2" fill="#00DA6E"/><circle cx="416" cy="99" r="2" fill="#00DA6E"/><circle cx="427" cy="99" r="2" fill="#00DA6E"/><circle cx="438" cy="99" r="2" fill="#00DA6E"/><circle cx="372" cy="109" r="2" fill="#00DA6E"/><circle cx="383" cy="109" r="2" fill="#00DA6E"/><circle cx="394" cy="109" r="2" fill="#00DA6E"/><circle cx="405" cy="109" r="2" fill="#00DA6E"/><circle cx="416" cy="109" r="2" fill="#00DA6E"/><circle cx="427" cy="109" r="2" fill="#00DA6E"/><circle cx="438" cy="109" r="2" fill="#00DA6E"/><circle cx="372" cy="119" r="2" fill="#00DA6E"/><circle cx="383" cy="119" r="2" fill="#00DA6E"/><circle cx="394" cy="119" r="2" fill="#00DA6E"/><circle cx="405" cy="119" r="2" fill="#00DA6E"/><circle cx="416" cy="119" r="2" fill="#00DA6E"/><circle cx="427" cy="119" r="2" fill="#00DA6E"/><circle cx="438" cy="119" r="2" fill="#00DA6E"/></g><rect x="398" y="126" width="8" height="6" fill="#C9CCCE"/><ellipse cx="402" cy="134" rx="12" ry="3" fill="#DDE0E3"/><rect x="470" y="132" width="34" height="8" rx="1.6" fill="#F1F1EE" stroke="#E1E1DB" stroke-width=".6"/><ellipse cx="424" cy="170" rx="26" ry="11" fill="#5A3A12" opacity=".16" filter="url(#soft2)"/><circle cx="424" cy="156" r="15" fill="#33383D"/><circle cx="424" cy="156" r="7.5" fill="#454B51"/><g class="swivel"><rect x="403" y="142" width="42" height="26" rx="7" fill="#2E3237"/><rect x="401" y="161" width="46" height="11" rx="5.5" fill="#23272B"/></g><g id="ceoPerson"></g><g><rect x="516" y="88" width="44" height="44" rx="8" fill="#E6FBEF" stroke="#00B359" stroke-width="2"/><text x="538" y="119" text-anchor="middle" font-size="21" font-weight="800" fill="#003B19">س</text></g><g transform="translate(538,250) scale(1.1)"><ellipse cx="0" cy="11" rx="12" ry="6" fill="#5A3A12" opacity=".18" filter="url(#soft2)"/><rect x="-9" y="2" width="18" height="13" rx="3" fill="#7E8A82"/><rect x="-10" y="1" width="20" height="4" rx="2" fill="#D89A6C"/><g class="sway"><ellipse cx="-6" cy="-5" rx="8" ry="4.2" fill="#2E7D4F" transform="rotate(-26 -6 -5)"/><ellipse cx="6" cy="-5" rx="8" ry="4.2" fill="#3E9A63" transform="rotate(24 6 -5)"/><ellipse cx="0" cy="-10" rx="7.4" ry="4" fill="#57B27A"/></g></g><g fill="url(#glass)" stroke="#A9BCC2" stroke-width="3"><rect x="300" y="44" width="6" height="256"/><rect x="300" y="296" width="180" height="6"/><rect x="512" y="296" width="56" height="6"/></g><path d="M480 299a30 30 0 0 1 30-6" fill="none" stroke="#A9BCC2" stroke-width="1.4" opacity=".6"/><g><rect x="466" y="272" width="80" height="24" rx="4" fill="#003B19" stroke="#00B359" stroke-width="1.2"/><text x="506" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#00DA6E">سند</text></g></g>
+<g id="officeCeo"><rect x="300" y="44" width="266" height="256" rx="5" fill="#E7D3AC" opacity=".8"/><rect x="300" y="44" width="266" height="256" rx="5" fill="none" stroke="#C9B990" stroke-width="1.4"/><rect x="318" y="150" width="230" height="132" rx="10" fill="#DDE3D2" opacity=".72"/><rect x="336" y="78" width="176" height="62" rx="5" fill="#5A3A12" opacity=".2" filter="url(#soft)"/><rect x="338" y="80" width="172" height="58" rx="4" fill="url(#deskTop)" stroke="#CFCFC7" stroke-width="1"/><rect x="338" y="133" width="172" height="5" rx="2.5" fill="#E4E4DE"/><rect x="360" y="88" width="86" height="38" rx="3" fill="#343A40"/><rect x="364" y="92" width="78" height="30" rx="1.5" fill="#10231B"/><g opacity=".85"><circle cx="372" cy="99" r="2" fill="#00DA6E"/><circle cx="383" cy="99" r="2" fill="#00DA6E"/><circle cx="394" cy="99" r="2" fill="#00DA6E"/><circle cx="405" cy="99" r="2" fill="#00DA6E"/><circle cx="416" cy="99" r="2" fill="#00DA6E"/><circle cx="427" cy="99" r="2" fill="#00DA6E"/><circle cx="438" cy="99" r="2" fill="#00DA6E"/><circle cx="372" cy="109" r="2" fill="#00DA6E"/><circle cx="383" cy="109" r="2" fill="#00DA6E"/><circle cx="394" cy="109" r="2" fill="#00DA6E"/><circle cx="405" cy="109" r="2" fill="#00DA6E"/><circle cx="416" cy="109" r="2" fill="#00DA6E"/><circle cx="427" cy="109" r="2" fill="#00DA6E"/><circle cx="438" cy="109" r="2" fill="#00DA6E"/><circle cx="372" cy="119" r="2" fill="#00DA6E"/><circle cx="383" cy="119" r="2" fill="#00DA6E"/><circle cx="394" cy="119" r="2" fill="#00DA6E"/><circle cx="405" cy="119" r="2" fill="#00DA6E"/><circle cx="416" cy="119" r="2" fill="#00DA6E"/><circle cx="427" cy="119" r="2" fill="#00DA6E"/><circle cx="438" cy="119" r="2" fill="#00DA6E"/></g><rect x="398" y="126" width="8" height="6" fill="#C9CCCE"/><ellipse cx="402" cy="134" rx="12" ry="3" fill="#DDE0E3"/><rect x="470" y="132" width="34" height="8" rx="1.6" fill="#F1F1EE" stroke="#E1E1DB" stroke-width=".6"/><ellipse cx="424" cy="170" rx="26" ry="11" fill="#5A3A12" opacity=".16" filter="url(#soft2)"/><circle cx="424" cy="156" r="15" fill="#33383D"/><circle cx="424" cy="156" r="7.5" fill="#454B51"/><g class="swivel"><rect x="403" y="142" width="42" height="26" rx="7" fill="#2E3237"/><rect x="401" y="161" width="46" height="11" rx="5.5" fill="#23272B"/></g><g id="ceoPerson"></g><g><rect x="516" y="88" width="44" height="44" rx="8" fill="#FFFFFF" stroke="#00B359" stroke-width="2"/><image href="people/ceo.jpg" x="519" y="91" width="38" height="38" clip-path="inset(0 round 6)"/></g><g transform="translate(538,250) scale(1.1)"><ellipse cx="0" cy="11" rx="12" ry="6" fill="#5A3A12" opacity=".18" filter="url(#soft2)"/><rect x="-9" y="2" width="18" height="13" rx="3" fill="#7E8A82"/><rect x="-10" y="1" width="20" height="4" rx="2" fill="#D89A6C"/><g class="sway"><ellipse cx="-6" cy="-5" rx="8" ry="4.2" fill="#2E7D4F" transform="rotate(-26 -6 -5)"/><ellipse cx="6" cy="-5" rx="8" ry="4.2" fill="#3E9A63" transform="rotate(24 6 -5)"/><ellipse cx="0" cy="-10" rx="7.4" ry="4" fill="#57B27A"/></g></g><g fill="url(#glass)" stroke="#A9BCC2" stroke-width="3"><rect x="300" y="44" width="6" height="256"/><rect x="300" y="296" width="180" height="6"/><rect x="512" y="296" width="56" height="6"/></g><path d="M480 299a30 30 0 0 1 30-6" fill="none" stroke="#A9BCC2" stroke-width="1.4" opacity=".6"/><g><rect x="466" y="272" width="80" height="24" rx="4" fill="#003B19" stroke="#00B359" stroke-width="1.2"/><text x="506" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#00DA6E">سند</text></g></g>
 <g id="meeting"><rect x="580" y="44" width="160" height="256" rx="5" fill="#DDEFF3" opacity=".8"/><ellipse cx="660" cy="182" rx="46" ry="40" fill="#000" opacity=".1" filter="url(#soft)"/><ellipse cx="660" cy="175" rx="42" ry="36" fill="#FBFBF8" stroke="#E7E6E0" stroke-width="1.2"/><ellipse cx="660" cy="175" rx="29" ry="24" fill="none" stroke="#EFEEE8" stroke-width=".9"/><g fill="#2C3034"><rect x="646" y="128" width="28" height="16" rx="5"/><rect x="646" y="214" width="28" height="16" rx="5"/><rect x="604" y="166" width="16" height="24" rx="5"/><rect x="700" y="166" width="16" height="24" rx="5"/></g><rect x="626" y="160" width="22" height="14" rx="2" fill="#2E3237" transform="rotate(-12 637 167)"/><circle cx="684" cy="182" r="4.4" fill="#FFFFFF" stroke="#DFDFD8" stroke-width=".8"/><rect x="580" y="44" width="160" height="256" fill="url(#glass)"/><g fill="none" stroke="#A9BCC2" stroke-width="3"><rect x="580" y="44" width="160" height="256"/><path d="M580 128h160"/></g><path d="M596 44h58L600 300h-14z" fill="#FFFFFF" opacity=".45"/><g id="meetingPeople"></g><g transform="translate(732,278) scale(0.9)"><ellipse cx="0" cy="11" rx="12" ry="6" fill="#5A3A12" opacity=".18" filter="url(#soft2)"/><rect x="-9" y="2" width="18" height="13" rx="3" fill="#7E8A82"/><rect x="-10" y="1" width="20" height="4" rx="2" fill="#D89A6C"/><g class="sway"><ellipse cx="-6" cy="-5" rx="8" ry="4.2" fill="#2E7D4F" transform="rotate(-26 -6 -5)"/><ellipse cx="6" cy="-5" rx="8" ry="4.2" fill="#3E9A63" transform="rotate(24 6 -5)"/><ellipse cx="0" cy="-10" rx="7.4" ry="4" fill="#57B27A"/></g></g></g>
 <rect x="26" y="344" width="708" height="180" rx="20" fill="#C9D8C4" opacity=".40"/>
 <rect x="37" y="355" width="686" height="158" rx="13" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".40"/>
 <rect x="26" y="562" width="708" height="186" rx="20" fill="#C9D8C4" opacity=".40"/>
 <rect x="37" y="573" width="686" height="164" rx="13" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".40"/>
+<g id="sunPatch" opacity="0" pointer-events="none"><ellipse cx="0" cy="0" rx="330" ry="560" fill="url(#patchGrad)"/></g>
+<g id="sunPatch2" opacity="0" pointer-events="none"><ellipse cx="0" cy="0" rx="150" ry="430" fill="url(#patchGrad)"/></g>
 <g id="desks"></g>
 <g id="agents"></g>
 <g id="bubbles"></g>
@@ -194,12 +208,14 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 <g id="lampLayer" opacity="0" pointer-events="none">
 <ellipse cx="150" cy="195" rx="120" ry="92" fill="url(#lamp)" opacity="0.34"/>
 <ellipse cx="430" cy="195" rx="128" ry="92" fill="url(#lamp)" opacity="0.32"/>
-<ellipse cx="150" cy="432" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
-<ellipse cx="380" cy="432" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
-<ellipse cx="610" cy="432" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
-<ellipse cx="150" cy="662" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
-<ellipse cx="380" cy="662" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
-<ellipse cx="610" cy="662" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="86" cy="432" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="242" cy="432" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="398" cy="432" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="554" cy="432" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="86" cy="662" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="242" cy="662" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="398" cy="662" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
+<ellipse cx="554" cy="662" rx="100" ry="76" fill="url(#lamp)" opacity="0.4"/>
 <ellipse cx="300" cy="935" rx="120" ry="92" fill="url(#lamp)" opacity="0.36"/>
 <ellipse cx="560" cy="1000" rx="110" ry="88" fill="url(#lamp)" opacity="0.36"/>
 <ellipse cx="380" cy="1180" rx="175" ry="100" fill="url(#lamp)" opacity="0.4"/>
@@ -212,7 +228,7 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
   <span><i class="d-sch"></i>على الميعاد</span>
   <span><i class="d-done"></i>خلص</span>
 </section>
-<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.13</b></span></div>
+<div class="bar"><span id="barLeft">…</span><span>اسحب المكتب · دوس على أي حد <b class="bd" id="build">2026-12-06.14</b></span></div>
 
 <div class="pcard" id="pcard">
   <button class="x" id="pclose" aria-label="قفل">×</button>
@@ -286,9 +302,19 @@ padding:14px 16px 20px;box-shadow:0 -8px 26px rgba(0,0,0,.22);transform:translat
 
 <script>
 (function(){
-var SLOTS=[[100,400],[280,400],[460,400],[640,400],[100,620],[280,620],[460,620],[640,620]];
-var SPOTS={games:[[300,905],[348,948],[176,986]],cafe:[[510,968],[636,1000],[510,892]],
- green:[[220,1160],[480,1130],[370,1215]],phone:[[700,760]],meeting:[[660,200]],walk:[[380,760]],
+var SLOTS=[[84,400],[228,400],[372,400],[516,400],[84,620],[228,620],[372,620],[516,620]];
+var ROSTER=[
+ {n:'كريم',r:'باحث',k:'karim'},
+ {n:'يوسف',r:'سكريبتات',k:'youssef'},
+ {n:'عمر',r:'مونتاج',k:'omar'},
+ {n:'سلمى',r:'ديزاين',k:'salma'},
+ {n:'آدم',r:'نشر',k:'adam'},
+ {n:'نغم',r:'صوت',k:'nagham'},
+ {n:'بيان',r:'',k:'bayan'},
+ {n:'عمار',r:'برمجة',k:'ammar'}
+];
+var SPOTS={games:[[300,905],[348,948],[176,986]],cafe:[[470,968],[520,1000],[470,892]],
+ green:[[300,1020],[420,1040]],phone:[[700,760]],meeting:[[660,200]],walk:[[380,760]],
  sofa:[[300,905]],chair:[[220,1160]],coffee:[[510,968]]};
 var ALIAS={sofa:'games',chair:'green',coffee:'cafe',games:'games',green:'green',cafe:'cafe',phone:'phone',meeting:'meeting',walk:'walk'};
 var ROT=['games','green','cafe'];
@@ -399,7 +425,7 @@ function deskMarkup(i){
    +'<rect x="'+(cx-18.5)+'" y="'+(y+55)+'" width="3.4" height="11" rx="1.7" fill="#3A4046"/><rect x="'+(cx+15.1)+'" y="'+(y+55)+'" width="3.4" height="11" rx="1.7" fill="#3A4046"/>'
    +'</g>'
    +'<g class="nm-plate"><rect x="'+(cx-34)+'" y="'+(y-22)+'" width="68" height="15" rx="7.5" fill="#FFFFFF" stroke="#E3E3DD" stroke-width=".7"/>'
-   +'<text class="nm" x="'+cx+'" y="'+(y-11.4)+'" text-anchor="middle" font-size="8.6" font-weight="700" fill="#111"></text></g>'
+   +'<text class="nm" x="'+cx+'" y="'+(y-11.4)+'" text-anchor="middle" font-size="9.6" font-weight="800" fill="#111"></text></g>'
    +'<circle class="badgeRing" cx="'+cx+'" cy="'+(y-38)+'" r="10.5" fill="#FFFFFF" fill-opacity=".97" stroke-width="2"/>'
    +'<text class="bdgTx" x="'+cx+'" y="'+(y-35.2)+'" text-anchor="middle" font-size="7.2">0</text>'
    +'<g class="mk mk-dots"><circle cx="'+(cx-32)+'" cy="'+(y-38)+'" r="9" fill="#FFFFFF" stroke="#E1E1DB" stroke-width=".8"/>'
@@ -413,18 +439,32 @@ function deskMarkup(i){
    +'</g>';
 }
 
+function chip(i,P){
+  var nm=P.n||'', pf=P.k||PHOTO[nm];
+  var face;
+  if(pf){
+    face='<circle r="11" fill="#EDEDE8"/><image href="people/'+pf+'.jpg" x="-11" y="-11" width="22" height="22" clip-path="url(#bclip)"/>'
+      +'<circle r="11" fill="none" stroke="#00B359" stroke-width="1.7"/>';
+  }else{
+    face='<circle r="11" fill="'+SHIRT[i%SHIRT.length]+'"/><text y="4.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">'+((nm||'؟').slice(0,1))+'</text>'
+      +'<circle r="11" fill="none" stroke="#00B359" stroke-width="1.7"/>';
+  }
+  return '<g class="idc" transform="translate(0,-34)">'
+    +'<rect x="-36" y="-13.5" width="64" height="27" rx="13.5" fill="#FFFFFF" fill-opacity=".96" stroke="#DCDCD6" stroke-width=".8"/>'
+    +'<g transform="translate(-21,0)">'+face+'</g>'
+    +'<text x="6" y="5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111">'+nm+'</text>'
+    +'</g>';
+}
+
 function buildScene(){
-  var jobs=(data&&data.jobs)||[], n=Math.min(jobs.length,SLOTS.length), h='', a='', b='';
+  var n=Math.min(ROSTER.length,SLOTS.length), h='', a='', b='';
   for(var i=0;i<n;i++){
-    var s=SLOTS[i];
+    var s=SLOTS[i], P=ROSTER[i];
     h+=deskMarkup(i);
     a+='<g class="agent" data-i="'+i+'" data-act="desk" data-walk="0" style="transform:translate('+s[0]+'px,'+(s[1]+62)+'px)">'
       +'<g class="body">'+person({skin:SKIN[i%SKIN.length],hair:HAIRC[i%HAIRC.length],hs:HSTYLE[i%HSTYLE.length],
-        shirt:SHIRT[i%SHIRT.length],sc:1.16+((i*3)%4)*0.04,pose:'type'})+'</g>'+PROPS+'</g>';
-    b+='<g class="bub" data-i="'+i+'" data-on="0" style="transform:translate(0px,0px)">'
-      +'<rect x="-30" y="-15" width="60" height="16" rx="8" fill="#FFFFFF" stroke="#D8D8D2" stroke-width=".9"/>'
-      +'<path d="M-4 -1l4 6 4-6z" fill="#FFFFFF"/>'
-      +'<text class="btx" x="0" y="-4.2" text-anchor="middle" font-size="8.4" font-weight="700" fill="#111"></text></g>';
+        shirt:SHIRT[i%SHIRT.length],sc:1.16+((i*3)%4)*0.04,pose:'type'})+'</g>'+PROPS+chip(i,P)+'</g>';
+
   }
   deskLayer.innerHTML=h; agentLayer.innerHTML=a;
   document.getElementById('bubbles').innerHTML=b;
@@ -439,8 +479,8 @@ function buildScene(){
   bubbles=[].slice.call(document.querySelectorAll('#bubbles .bub'));
   desks=[].slice.call(deskLayer.querySelectorAll('.desk'));
   agents=[].slice.call(agentLayer.querySelectorAll('.agent'));
-  jobs.forEach(function(j,i){var p=desks[i]; if(p)p.querySelector('.nm').textContent=(j.short||j.name||'');});
-  jobs.forEach(function(j,i){apply(j,i,true);});
+  ROSTER.forEach(function(P,i){var p=desks[i]; if(p)p.querySelector('.nm').textContent=P.n;});
+  ROSTER.forEach(function(P,i){apply(i,true);});
 }
 
 var SAND_AVATAR='';
@@ -531,7 +571,7 @@ function walkPath(ag,pts,done){
     if(i>=pts.length){ag.setAttribute('data-walk','0');if(done)done();return;}
     var p=pts[i++], cur=ag._pos||p;
     var dist=Math.sqrt(Math.pow(p[0]-cur[0],2)+Math.pow(p[1]-cur[1],2));
-    var tt=Math.max(.3,Math.min(7,dist/60));
+    var tt=Math.max(.25,Math.min(4.5,dist/110));
     ag.style.transitionDuration=tt.toFixed(2)+'s';
     ag.style.transform='translate('+p[0]+'px,'+p[1]+'px)';
     ag.setAttribute('data-px',p[0]); ag.setAttribute('data-py',p[1]);
@@ -541,7 +581,7 @@ function walkPath(ag,pts,done){
   }
   step();
 }
-var PHOTO={'كريم':'karim','يوسف':'youssef','عمر':'omar','سلمى':'salma','آدم':'adam','نغم':'nagham','بيان':'bayan','عمار':'ammar'};
+var PHOTO={'كريم':'karim','يوسف':'youssef','عمر':'omar','سلمى':'salma','آدم':'adam','نغم':'nagham','بيان':'bayan','عمار':'ammar','مصطفى':'owner','سند':'ceo'};
 function setAv(el,src,init,bg){
   el.innerHTML='';
   if(!src){el.innerHTML=ini(init,bg);return;}
@@ -551,42 +591,57 @@ function setAv(el,src,init,bg){
   im.src=src;
   el.appendChild(im);
 }
-var ZN2={desk:'قاعد على مكتبه',games:'بيلعب بلياردو',cafe:'قاعد في الكافيه',green:'قاعد في الحديقة',phone:'واقف على التليفون',meeting:'في قاعة الاجتماعات'};
+var ZN2={desk:'قاعد على مكتبه',games:'بيلعب بلياردو',cafe:'قاعد في الكافيه',green:'قاعد في الحديقة',phone:'واقف على التليفون',meeting:'في قاعة الاجتماعات',walk:'بيتمشى في المكتب'};
 var ZBUB={games:'بلياردو',cafe:'قهوة',green:'الحديقة',desk:''};
 function updateBubble(i){
-  var ag=agents[i], j=data&&data.jobs&&data.jobs[i]; if(!ag||!j||!bubbles[i])return;
-  var st=j.state||'running', idle=(st==='done'||st==='queued');
+  var ag=agents[i], j=jobOf(i); if(!ag||!bubbles[i])return;
+  var st=j?(j.state||'running'):'free', idle=!j||st==='done'||st==='queued';
   var p=ag._pos||[SLOTS[i][0],SLOTS[i][1]+62];
-  bubbles[i].style.transform='translate('+p[0]+'px,'+(p[1]-24)+'px)';
+  bubbles[i].style.transform='translate('+p[0]+'px,'+(p[1]-60)+'px)';
   bubbles[i].setAttribute('data-on',idle?'1':'0');
-  bubbles[i].querySelector('.btx').textContent=idle?(ZBUB[ag.getAttribute('data-zone')]||j.bubble||''):'';
+  bubbles[i].querySelector('.btx').textContent=idle?(ZBUB[ag.getAttribute('data-zone')]||(j&&j.bubble)||''):'';
 }
 function startWander(i){
   var ag=agents[i]; if(!ag||ag._wander||wreduced)return;
   ag._wander=1;
-  function tick(){
-    if(!ag._wander)return;
-    wanderStep(i);
-    ag._wanderT=setTimeout(tick,5200+Math.random()*6000);
-  }
-  ag._wanderT=setTimeout(tick,500+Math.random()*2200);
+  clearTimeout(ag._wanderT);
+  ag._wanderT=setTimeout(function(){wanderStep(i);},280+Math.random()*620);
 }
 function stopWander(i){
   var ag=agents[i]; if(!ag)return;
   ag._wander=0; clearTimeout(ag._wanderT); clearTimeout(ag._wt2); clearTimeout(ag._legT);
 }
+function nextStep(i,ms){
+  var ag=agents[i]; if(!ag||!ag._wander)return;
+  clearTimeout(ag._wanderT);
+  ag._wanderT=setTimeout(function(){wanderStep(i);},ms);
+}
 function wanderStep(i){
-  var ag=agents[i], j=data&&data.jobs&&data.jobs[i]; if(!ag||!j||document.hidden)return;
+  var ag=agents[i];
+  if(!ag||!ag._wander||document.hidden)return;
   var cur=ag._pos||[SLOTS[i][0],SLOTS[i][1]+62];
   var home=[SLOTS[i][0],SLOTS[i][1]+62];
   var opts=[];
   ['games','cafe','green'].forEach(function(z){
     (SPOTS[z]||[]).forEach(function(p){opts.push({z:z,p:p});});
   });
-  opts.push({z:'desk',p:home});
-  var o=opts[Math.floor(Math.random()*opts.length)];
+  if(Math.random()<0.22)opts.push({z:'desk',p:home});
+  for(var k=0;k<6;k++){
+    var rx=52+Math.random()*450, ry=352+Math.random()*690;
+    if(wfree(rx,ry))opts.push({z:'walk',p:[rx,ry]});
+  }
+  var ok=opts.filter(function(o){
+    if(Math.abs(o.p[0]-cur[0])+Math.abs(o.p[1]-cur[1])<34)return false;
+    for(var m=0;m<agents.length;m++){
+      if(m===i||!agents[m]._pos)continue;
+      if(Math.abs(agents[m]._pos[0]-o.p[0])+Math.abs(agents[m]._pos[1]-o.p[1])<26)return false;
+    }
+    return true;
+  });
+  if(!ok.length)ok=opts;
+  var o=ok[Math.floor(Math.random()*ok.length)];
   var pts=wpath(cur[0],cur[1],o.p[0],o.p[1]);
-  if(!pts)return;
+  if(!pts||pts.length<2){ nextStep(i,400+Math.random()*400); return; }
   ag.setAttribute('data-act','idle');
   ag.setAttribute('data-zone',o.z);
   updateBubble(i);
@@ -594,15 +649,21 @@ function wanderStep(i){
     ag.setAttribute('data-act',o.z);
     updateBubble(i);
     if(card.classList.contains('on')&&sel===i)openJobCard(i,true);
+    nextStep(i,700+Math.random()*1300);
   });
 }
-function apply(j,i,instant){
+function jobOf(i){
+  var jobs=(data&&data.jobs)||[], P=ROSTER[i]; if(!P)return null;
+  for(var k=0;k<jobs.length;k++)if(jobs[k].person===P.n)return jobs[k];
+  return null;
+}
+function apply(i,instant){
   if(!desks[i]||!agents[i])return;
-  var d=desks[i], ag=agents[i], st=j.state||'running';
+  var d=desks[i], ag=agents[i], j=jobOf(i), st=j?(j.state||'running'):'free';
   d.setAttribute('data-st',st);
-  d.querySelector('.bdgTx').textContent=pct(j);
-  var tm=d.querySelector('.tm'); if(tm)tm.textContent=(st==='scheduled'&&j.next_at)?clockT(j.next_at):'';
-  var idle=(st==='done'||st==='queued');
+  d.querySelector('.bdgTx').textContent=j?pct(j):'';
+  var tm=d.querySelector('.tm'); if(tm)tm.textContent=(j&&st==='scheduled'&&j.next_at)?clockT(j.next_at):'';
+  var idle=!j||st==='done'||st==='queued';
   var home=[SLOTS[i][0],SLOTS[i][1]+62];
   if(idle){
     if(instant){ stopWander(i); place(ag,home); ag.setAttribute('data-zone','desk'); ag.setAttribute('data-act','desk'); }
@@ -623,7 +684,7 @@ function apply(j,i,instant){
 function render(){
   if(!data)return;
   var jobs=data.jobs||[];
-  jobs.forEach(function(j,i){apply(j,i,false);});
+  ROSTER.forEach(function(P,i){apply(i,false);});
   var running=jobs.filter(function(j){return j.state==='running'||j.state==='scheduled';}).length;
   var waiting=jobs.filter(function(j){return j.state==='waiting';}).length;
   var done=jobs.filter(function(j){return j.state==='done'||j.state==='queued';}).length;
@@ -655,20 +716,20 @@ function avatarFor(i,j){
   return '<span style="width:100%;height:100%;display:grid;place-items:center;background:'+SHIRT[i%SHIRT.length]+';color:#fff;font-weight:800;font-size:20px">'+ch+'</span>';
 }
 function openJobCard(i,silent){
-  var j=(data.jobs||[])[i]; if(!j)return;
+  var P=ROSTER[i]; if(!P)return;
   sel=i;
-  var P=PEOPLE[j.id], who=j.person||(P?P.n:'');
-  var pf=PHOTO[who], ch=who?who.slice(0,1):(j.short||'؟').slice(0,2);
-  setAv(cAv,pf?('people/'+pf+'.jpg'):'',ch,SHIRT[i%SHIRT.length]);
-  cName.textContent=who||j.name||'';
+  var j=jobOf(i), pf=P.k||PHOTO[P.n];
+  setAv(cAv,pf?('people/'+pf+'.jpg'):'',(P.n||'؟').slice(0,1),SHIRT[i%SHIRT.length]);
+  cName.textContent=P.n;
   cWho.style.display='block';
-  cWho.textContent=who?(j.name+(P?' · '+P.r:'')):(j.short||'');
-  var st=j.state||'running';
-  cRole.className='role'+(st==='waiting'?'':'')+((st==='done'||st==='queued')?' free':'');
-  cRole.textContent=STL[st]||'';
+  cWho.textContent=j?(j.name+(P.r?' · '+P.r:'')):(P.r||'من غير شغلانة');
+  var st=j?(j.state||'running'):'free';
+  cRole.className='role'+(st==='free'?' free':'');
+  cRole.textContent=j?(STL[st]||''):'فاضي';
   var znow=(agents[i]&&agents[i].getAttribute('data-zone'))||'';
-  cWork.textContent=(st==='done'||st==='queued')
-    ? ('فاضي دلوقتي، '+(ZN2[znow]||ZN[ALIAS[j.idle]||ROT[i%ROT.length]]||'في الاستراحة')+'. جاهز لأول شغلانة جديدة.')
+  var idle=!j||st==='done'||st==='queued';
+  cWork.textContent=idle
+    ? ('فاضي دلوقتي، '+(ZN2[znow]||'في الاستراحة')+'. جاهز لأول شغلانة جديدة.')
     : (j.doing||'');
   if(!silent)card.classList.add('on');
 }
@@ -686,7 +747,7 @@ function openBossCard(who){
     cWork.textContent='صاحب الشركة. مكتبه جنب مكتب سند، وبيدير كل الشغل من هنا.';
   }else{
     cWho.style.display='none';
-    cAv.innerHTML=ini('س','#00662F');
+    setAv(cAv,'people/ceo.jpg','س','#00662F');
     cName.textContent='سند';
     cRole.className='role'; cRole.textContent='المدير التنفيذي';
     cWork.textContent='متابع الفريق دلوقتي: '+running+' شغال، '+waiting+' مستني منك، '+done+' خلص.';
@@ -765,7 +826,7 @@ function applyTime(){
   var tn=document.getElementById('tint'); if(tn){tn.setAttribute('fill',tint);tn.setAttribute('opacity',to.toFixed(3));}
   var lp=document.getElementById('lampLayer'); if(lp)lp.setAttribute('opacity',lamp.toFixed(2));
   var day=hh>=6&&hh<18, f=day?(hh-6)/12:0;
-  var sunX=40+680*f, sunY=27-Math.sin(Math.PI*f)*23;
+  var sunX=40+680*f, sunY=26-Math.sin(Math.PI*f)*12;
   var sun=document.getElementById('sunDisc'), glow=document.getElementById('sunGlow'), moon=document.getElementById('moonDisc');
   if(sun){sun.setAttribute('cx',sunX.toFixed(1));sun.setAttribute('cy',sunY.toFixed(1));sun.setAttribute('opacity',day?(hh<7||hh>17?'.85':'1'):'0');}
   if(glow){glow.setAttribute('cx',sunX.toFixed(1));glow.setAttribute('cy',sunY.toFixed(1));glow.setAttribute('opacity',day?'1':'0');}
@@ -774,9 +835,30 @@ function applyTime(){
     moon.setAttribute('cx',(40+680*f2).toFixed(1)); moon.setAttribute('cy',(24-Math.sin(Math.PI*f2)*18).toFixed(1));
     moon.setAttribute('opacity',day?'0':'.9');
   }
-  var shx=day?((sunX-380)/340*26):0;
+  var shx=day?((sunX-380)/340*44):0;
   svg.style.setProperty('--shx',shx.toFixed(1)+'px');
-  svg.style.setProperty('--shy',(day?4.5:3).toFixed(1)+'px');
+  svg.style.setProperty('--shy',(day?6.5:3).toFixed(1)+'px');
+  var dayT=Math.max(0,Math.min(1,(hh-6)/12));
+  var warm=day?(1-Math.sin(Math.PI*dayT)):0;
+  var pOp=day?(0.32+0.52*warm):0;
+  var pSk=(0.5-dayT)*13;
+  var sp=document.getElementById('sunPatch'), sp2=document.getElementById('sunPatch2');
+  if(sp){
+    sp.setAttribute('opacity',pOp.toFixed(3));
+    sp.setAttribute('transform','translate('+(sunX-30).toFixed(1)+',470) skewX('+pSk.toFixed(2)+')');
+  }
+  if(sp2){
+    sp2.setAttribute('opacity',(pOp*0.55).toFixed(3));
+    sp2.setAttribute('transform','translate('+(sunX+70).toFixed(1)+',560) skewX('+(pSk*1.6).toFixed(2)+')');
+  }
+  var wash=document.getElementById('sunWash');
+  if(wash){
+    wash.setAttribute('cx',sunX.toFixed(1));
+    wash.setAttribute('opacity',(day?(0.30+0.55*warm):0).toFixed(3));
+  }
+  pc=mix('#FFF4DA','#FFA64D',warm);
+  ['pg1','pg2','pg3'].forEach(function(id){var e=document.getElementById(id);if(e)e.setAttribute('stop-color',pc);});
+  var sdsc=document.getElementById('sunDisc'); if(sdsc&&day)sdsc.setAttribute('fill',mix('#FFFDF2','#FFC470',warm));
   paintBuilding(top,bot,day,hh);
 }
 function paintBuilding(top,bot,day,hh){
@@ -846,7 +928,7 @@ if(SKIP_ENTRY||enteredBefore())entry.classList.add('off');
 applyTime();
 setInterval(applyTime,20000);
 setInterval(function(){var t=cairo();clockEl.textContent=((t.h%12)||12)+':'+two(t.m)+(t.h<12?' ص':' م');},1000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden){applyTime();for(var i=0;i<agents.length;i++)if(!agents[i]._wander)apply(data.jobs[i],i,false);}else{for(var k=0;k<agents.length;k++){clearTimeout(agents[k]._wanderT);clearTimeout(agents[k]._wt2);}}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){applyTime();for(var i=0;i<agents.length;i++)if(!agents[i]._wander)apply(i,false);}else{for(var k=0;k<agents.length;k++){clearTimeout(agents[k]._wanderT);clearTimeout(agents[k]._wt2);}}});
 load();
 setInterval(load,45000);
 setInterval(function(){if(data)render();},20000);
