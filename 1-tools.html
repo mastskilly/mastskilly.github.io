@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASTSKILLY | AI Tools Library</title>
+<meta name="description" content="Every AI tool featured on MASTSKILLY, with its official link. Free tools, GitHub repos and AI models, one page.">
+<meta property="og:title" content="MASTSKILLY | AI Tools Library">
+<meta property="og:description" content="Every tool from every MASTSKILLY video, with its official link.">
+<link rel="icon" href="logo.jpg">
+<style>
+:root{--accent:#00DA6E;--deep:#010D07;--card:rgba(255,255,255,.045);--card-hover:rgba(255,255,255,.075);--line:rgba(0,218,110,.18);--muted:#9db8a9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse 75% 60% at 50% 42%,#0E3B1C 0%,#062413 42%,#010D07 100%) fixed,#010D07;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(1,13,7,.92),rgba(1,13,7,.55));border-bottom:1px solid rgba(0,218,110,.12)}
+.nav{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);box-shadow:0 0 18px rgba(0,218,110,.35);background:#000}
+.brand b{font-size:15px;letter-spacing:2.2px;font-weight:800}
+.nav .spacer{flex:1}
+.nav a.navlink{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;transition:.18s}
+.nav a.navlink:hover{color:#fff;background:rgba(0,218,110,.1)}
+.nav a.navlink.cta{color:#04180d;background:var(--accent)}
+.nav a.navlink.cta:hover{background:#2bff8f}
+.hero{padding:64px 0 26px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,218,110,.35);background:rgba(0,218,110,.07);padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-1.4px;margin:20px 0 14px;font-weight:800}
+h1 span{color:var(--accent)}
+.sub{color:#cfe3d7;font-size:17px;line-height:1.6;max-width:620px;margin:0 auto}
+.count{color:var(--muted);font-size:13px;margin-top:16px;letter-spacing:.3px}
+.controls{position:sticky;top:63px;z-index:15;padding:16px 0 10px;background:linear-gradient(180deg,rgba(1,13,7,.9),rgba(1,13,7,.55) 70%,transparent);backdrop-filter:blur(6px)}
+.search{position:relative;max-width:520px;margin:0 auto}
+.search input{width:100%;padding:14px 16px 14px 44px;border-radius:999px;border:1px solid rgba(0,218,110,.25);background:rgba(0,0,0,.35);color:#fff;font-size:15px;font-family:inherit;outline:none;transition:.18s}
+.search input::placeholder{color:#7c9a89}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,218,110,.12)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;fill:none;stroke:#7c9a89;stroke-width:2}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.chip{border:1px solid rgba(255,255,255,.14);background:transparent;color:#cfe3d7;font:600 13px inherit;font-family:inherit;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.18s}
+.chip:hover{border-color:rgba(0,218,110,.5);color:#fff}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#04180d}
+section{margin-top:46px;scroll-margin-top:150px}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:21px;letter-spacing:-.4px;font-weight:700}
+.shead a{color:var(--accent);text-decoration:none;font-size:13px;font-weight:600;opacity:.9}
+.shead a:hover{text-decoration:underline}
+.snote{color:var(--muted);font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;transition:.2s}
+.card:hover{background:var(--card-hover);border-color:rgba(0,218,110,.55);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card h3{font-size:16.5px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.card h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 10px rgba(0,218,110,.8)}
+.card p{color:#c2d7ca;font-size:13.5px;line-height:1.55;flex:1}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.links a{font-size:12.5px;font-weight:700;text-decoration:none;padding:7px 12px;border-radius:9px;color:var(--accent);border:1px solid rgba(0,218,110,.35);background:rgba(0,218,110,.06);transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.links a:hover{background:var(--accent);color:#04180d;border-color:var(--accent)}
+.links a.gh{color:#c2d7ca;border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.links a.gh:hover{background:#fff;color:#04180d;border-color:#fff}
+.empty{display:none;text-align:center;color:var(--muted);padding:60px 10px;font-size:15px}
+footer{margin-top:64px;padding-top:26px;border-top:1px solid rgba(0,218,110,.14);text-align:center;color:#6f8c7c;font-size:12.5px;line-height:1.9}
+footer a{color:#9db8a9;text-decoration:none}
+footer a:hover{color:var(--accent)}
+@media(max-width:560px){.hero{padding:44px 0 18px}.controls{top:59px}.grid{grid-template-columns:1fr}.nav a.navlink.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="/"><img src="logo.jpg" alt="MASTSKILLY logo"><b>MASTSKILLY</b></a>
+    <div class="spacer"></div>
+    <a class="navlink hide-sm" href="/">Home</a>
+    <a class="navlink" href="https://www.youtube.com/@mastskilly" target="_blank" rel="noopener">Videos</a>
+    <a class="navlink cta" href="https://www.youtube.com/@mastskilly?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+  </div>
+</header>
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">Tools Library</span>
+    <h1>Every tool we <span>use</span>.<br>Every link in one place.</h1>
+    <p class="sub">Each tool that appeared in a MASTSKILLY video, with its official website or GitHub repository. No middlemen, no link shorteners.</p>
+    <p class="count">22 tools &middot; 5 videos &middot; updated as new videos go up</p>
+  </div>
+  <div class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="Search tools, e.g. video, memory, SEO" autocomplete="off">
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-cat="all">All</button>
+      <button class="chip" data-cat="motion">Motion graphics</button>
+      <button class="chip" data-cat="free">Free alternatives</button>
+      <button class="chip" data-cat="repos">GitHub repos</button>
+      <button class="chip" data-cat="models">AI models</button>
+    </div>
+  </div>
+
+  <section data-sec="motion" id="four-tools">
+    <div class="shead"><h2>4 free tools for a motion graphics studio</h2><a href="https://www.youtube.com/watch?v=SFJOl5_wsmI" target="_blank" rel="noopener">Watch the video</a></div>
+    <p class="snote">Turn Claude Code into a motion graphics workflow.</p>
+    <div class="grid">
+      <article class="card" data-cat="motion">
+        <h3><span class="dot"></span>HyperFrames</h3>
+        <p>HeyGen's open-source AI video editor. Edit your own footage, or build and remake videos with Claude Code, Codex or any agent.</p>
+        <div class="links"><a href="https://hyperframes.studio" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="motion">
+        <h3><span class="dot"></span>GSAP Skills</h3>
+        <p>Official GreenSock skills that teach AI coding agents to write correct GSAP animation code instead of guessing.</p>
+        <div class="links"><a href="https://gsap.com" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/greensock/gsap-skills" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="motion">
+        <h3><span class="dot"></span>Blender MCP</h3>
+        <p>MCP plugin that lets an AI agent drive Blender: build scenes, apply materials and render 3D from a prompt.</p>
+        <div class="links"><a class="gh" href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="motion">
+        <h3><span class="dot"></span>Video Shotcraft</h3>
+        <p>Agent skill for cinematic product videos, built on Remotion, with a library of ready shot recipes.</p>
+        <div class="links"><a href="https://vincentwei1021.github.io/video-shotcraft/" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section data-sec="motion" id="antigravity">
+    <div class="shead"><h2>The Google Antigravity workflow</h2><a href="https://www.youtube.com/watch?v=VEAdNwPIxII" target="_blank" rel="noopener">Watch the video</a></div>
+    <p class="snote">Antigravity, Whisper, GSAP, HyperFrames and FFmpeg in one pipeline.</p>
+    <div class="grid">
+      <article class="card" data-cat="motion">
+        <h3><span class="dot"></span>Google Antigravity</h3>
+        <p>Google's agent-first development platform: plan a job, let agents write and run it, review the result.</p>
+        <div class="links"><a href="https://antigravity.google" target="_blank" rel="noopener">Official site</a></div>
+      </article>
+      <article class="card" data-cat="motion">
+        <h3><span class="dot"></span>Whisper</h3>
+        <p>OpenAI's open speech-recognition model. Turns any audio or video into accurate text and timestamps.</p>
+        <div class="links"><a class="gh" href="https://github.com/openai/whisper" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="motion">
+        <h3><span class="dot"></span>FFmpeg</h3>
+        <p>The open-source toolkit behind the render: cut, convert, composite and mux video and audio from the command line.</p>
+        <div class="links"><a href="https://ffmpeg.org" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section data-sec="free" id="free-alternatives">
+    <div class="shead"><h2>Free alternatives to paid tools</h2><a href="https://www.youtube.com/watch?v=vrk7DQV0UGE" target="_blank" rel="noopener">Watch the video</a></div>
+    <p class="snote">Seven paid subscriptions replaced with open source.</p>
+    <div class="grid">
+      <article class="card" data-cat="free">
+        <h3><span class="dot"></span>VoiceStudio</h3>
+        <p>Open-source voice cloning, dubbing and text-to-speech you run on your own machine. The free take on ElevenLabs.</p>
+        <div class="links"><a href="https://voicestudio.sh" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/VoiceStudio-Labs/VoiceStudio" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="free">
+        <h3><span class="dot"></span>AppFlowy</h3>
+        <p>Open-source workspace for projects, docs and wikis, with AI built in. The free take on Notion.</p>
+        <div class="links"><a href="https://appflowy.com" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/AppFlowy-IO/AppFlowy" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="free">
+        <h3><span class="dot"></span>Cal.diy</h3>
+        <p>Open-source scheduling infrastructure you can self-host. The free take on Calendly.</p>
+        <div class="links"><a href="https://cal.diy" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/calcom/cal.diy" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="free">
+        <h3><span class="dot"></span>Cap</h3>
+        <p>Open-source screen recorder with shareable links. The free take on Loom.</p>
+        <div class="links"><a href="https://cap.so" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/CapSoftware/Cap" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="free">
+        <h3><span class="dot"></span>OpenProject</h3>
+        <p>Open-source project management for teams, self-hosted or in the cloud. The free take on Asana.</p>
+        <div class="links"><a href="https://www.openproject.org" target="_blank" rel="noopener">Official site</a></div>
+      </article>
+      <article class="card" data-cat="free">
+        <h3><span class="dot"></span>OpenWhisper</h3>
+        <p>Local-first dictation, meeting notes and transcription on your own machine. The free take on WisprFlow.</p>
+        <div class="links"><a href="https://openwhisper.fiorilabs.tech" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/Knuckles92/OpenWhisper" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="free">
+        <h3><span class="dot"></span>ComfyUI</h3>
+        <p>Node-based generative image and video workflows that run on your own GPU. The free take on Higgsfield.</p>
+        <div class="links"><a href="https://comfy.org" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section data-sec="repos" id="seven-repos">
+    <div class="shead"><h2>7 free GitHub repos that replace paid work</h2><a href="https://www.youtube.com/@mastskilly" target="_blank" rel="noopener">Watch the video</a></div>
+    <p class="snote">Repos that do what agencies and subscriptions charge for.</p>
+    <div class="grid">
+      <article class="card" data-cat="repos">
+        <h3><span class="dot"></span>Mika</h3>
+        <p>On-device AI agent for Android. It opens apps and the web and finishes tasks on your phone for you.</p>
+        <div class="links"><a href="https://mikaphone.com" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/wangzan101/mika" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="repos">
+        <h3><span class="dot"></span>Claude SEO</h3>
+        <p>SEO skill for Claude Code: technical audits, schema, content, links and PDF or Excel reports.</p>
+        <div class="links"><a class="gh" href="https://github.com/AgriciDaniel/claude-seo" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="repos">
+        <h3><span class="dot"></span>Magpie</h3>
+        <p>Pools every AI plan you already pay for and lets any agent use them from one place.</p>
+        <div class="links"><a href="https://usemagpie.ai" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/yetone/magpie" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="repos">
+        <h3><span class="dot"></span>Hallmark</h3>
+        <p>Design skill for coding agents. Gives Claude Code, Cursor and Codex actual taste for interfaces.</p>
+        <div class="links"><a href="https://www.usehallmark.com" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/Nutlope/hallmark" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="repos">
+        <h3><span class="dot"></span>Last 30 Days</h3>
+        <p>Research skill that reads the last 30 days of Reddit, X, YouTube and TikTok on any topic.</p>
+        <div class="links"><a class="gh" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="repos">
+        <h3><span class="dot"></span>Security Audit</h3>
+        <p>Cloudflare's skill for multi-phase security audits of your own code, with findings it can verify.</p>
+        <div class="links"><a class="gh" href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-cat="repos">
+        <h3><span class="dot"></span>Claude Mem</h3>
+        <p>Persistent memory across sessions for Claude and other agents, stored on your machine.</p>
+        <div class="links"><a href="https://cmem.ai" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section data-sec="models" id="amazon-ergo">
+    <div class="shead"><h2>Amazon's open-weight model</h2><a href="https://www.youtube.com/watch?v=gpr2Lh_NuKk" target="_blank" rel="noopener">Watch the video</a></div>
+    <p class="snote">1.1 trillion parameters, free weights, serious hardware.</p>
+    <div class="grid">
+      <article class="card" data-cat="models">
+        <h3><span class="dot"></span>Amazon Ergo</h3>
+        <p>Amazon's 1.1T-parameter open-weight model. Free to download and cheap to rent, hard to run at home.</p>
+        <div class="links"><a href="https://aws.amazon.com/products/ergo/" target="_blank" rel="noopener">Official site</a><a class="gh" href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Model weights</a></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">No tools match that search.</div>
+
+  <footer>
+    MASTSKILLY &middot; master every skill<br>
+    <a href="https://www.youtube.com/@mastskilly" target="_blank" rel="noopener">YouTube</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.instagram.com/mastskilly/" target="_blank" rel="noopener">Instagram</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.tiktok.com/@mastskilly" target="_blank" rel="noopener">TikTok</a><br>
+    Every link goes to the official site or repository.
+  </footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'),chips=document.getElementById('chips'),
+      cards=Array.prototype.slice.call(document.querySelectorAll('.card')),
+      secs=Array.prototype.slice.call(document.querySelectorAll('section')),
+      empty=document.getElementById('empty'),cat='all';
+  function apply(){
+    var term=q.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var okCat=(cat==='all'||c.dataset.cat===cat);
+      var okTerm=(!term||c.textContent.toLowerCase().indexOf(term)>-1);
+      var vis=okCat&&okTerm;
+      c.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    secs.forEach(function(s){
+      var any=s.querySelectorAll('.card:not([style*="display: none"])').length;
+      s.style.display=any?'':'none';
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  q.addEventListener('input',apply);
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    chips.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+    b.classList.add('on');cat=b.dataset.cat;apply();
+  });
+})();
+</script>
+</body>
+</html>
